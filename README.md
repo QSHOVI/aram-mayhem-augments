@@ -1,11 +1,11 @@
 # 증바람 증강 도감 / メイヘム オーグメント図鑑
 
-**▶ [한국어](https://qshovi.github.io/aram-mayhem-augments/?lang=ko) · [日本語](https://qshovi.github.io/aram-mayhem-augments/?lang=ja)** (패치 / パッチ 26.24)
+**▶ [한국어](https://qshovi.github.io/aram-mayhem-augments/?lang=ko) · [日本語](https://qshovi.github.io/aram-mayhem-augments/?lang=ja)**
 
 **롤이 처음이라면 / はじめての方へ** → [한국어](https://qshovi.github.io/aram-mayhem-augments/?lang=ko#start) · [日本語](https://qshovi.github.io/aram-mayhem-augments/?lang=ja#start)
 
-- 칼바람 나락: 아수라장의 증강 241개 효과와 승률, 챔피언 173명별 추천·피할 증강을 한 화면에서 봅니다.
-- ランダムミッド: メイヘムのオーグメント241種の効果と勝率、チャンピオン173体ごとのおすすめ・避けたいオーグメントを一覧で見られます。
+- 칼바람 나락: 아수라장의 증강 효과와 승률, 챔피언별 추천·피할 증강을 한 화면에서 봅니다.
+- ランダムミッド: メイヘムのオーグメントの効果と勝率、チャンピオンごとのおすすめ・避けたいオーグメントを一覧で見られます。
 
 ## 데이터 / データ
 
@@ -15,6 +15,8 @@
 ## 다시 만들기
 
 `template.html`(화면)·`start.json`(처음이에요 화면 내용)·`data.json`(데이터)을 고친 뒤 `python make.py`를 실행하면 `index.html`이 새로 만들어집니다. `build.py`는 원본 데이터에서 `data.json`을 만드는 스크립트이며, 원본 파일은 저장소에 없습니다.
+
+새 패치가 나오면 `python update.py` 한 줄로 자료 받기부터 `index.html` 만들기까지 합니다. 중간에 실패하면 원래 파일로 되돌립니다. 공개는 결과를 확인한 뒤 직접 커밋·푸시합니다.
 
 ---
 

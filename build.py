@@ -1,6 +1,6 @@
 """증바람(아수라장) 증강 데이터 만들기: ../.data 원본 -> data.json. 실행: python -I -X utf8 build.py"""
-import json, re, html, glob, os, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, '..', '.data')
+import json, re, html, glob, os, sys, datetime
+HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.environ.get('ARAM_SRC') or os.path.join(HERE, '..', '.data')   # update.py 는 새로 받은 폴더를 넘긴다
 def load(n):
     d = json.load(open(os.path.join(SRC, n), encoding='utf8')); return d.get('entries', d) if isinstance(d, dict) else d
 def rd(p): return open(p, encoding='utf8').read()
@@ -239,10 +239,12 @@ def main():
     tab = text(os.path.join(SRC, 'mm_aug.html')); got = 0
     for m in re.finditer(r'\[\[(\d+)\]\]\|[^|]+\|([SABCDF][+-]?)\|([\d.]+)\|%\|([\d.]+)%\|([\d,]+)\|', tab):
         A[int(m[1])].update(tier=m[2], w=N(m[3]), p=N(m[4]), g=int(N(m[5]))); got += 1
-    # 3) 챔피언별. 영어 주소 이름 -> 챔피언 번호는 증강 상세 페이지의 표에서 얻는다
-    key = {x['href'].split('/')[-1]: x['id'] for f in glob.glob(os.path.join(SRC, 'aug', '*.html')) for R in rows(rsc(f)) for x in R if x['href'].startswith('/champions/')}
+    # 3) 챔피언별. 파일 이름 = Data Dragon 챔피언 id 의 소문자
     dj = {int(c['key']): c['name'] for c in json.load(open(os.path.join(SRC, 'champ_ja.json'), encoding='utf8'))['data'].values()}
-    dd = {int(c['key']): c for c in json.load(open(os.path.join(SRC, 'champ_ko.json'), encoding='utf8'))['data'].values()}
+    ddj = json.load(open(os.path.join(SRC, 'champ_ko.json'), encoding='utf8')); dd = {int(c['key']): c for c in ddj['data'].values()}
+    key = {c['id'].lower(): k for k, c in dd.items()}
+    major, minor = ddj['version'].split('.')[:2]; patch = f'{int(major) + 10}.{minor}'   # 16.24.1 -> 26.24
+    assert set(re.findall(r'Patch (\d+\.\d+)', rd(os.path.join(SRC, 'mm_aug.html')))) == {patch}, f'승률 사이트의 패치가 게임({patch})과 다름'
     C = {}; S = {}; unknown = set(); worst = 0
     for f in sorted(glob.glob(os.path.join(SRC, 'champ', '*.html'))):
         k = key[os.path.splitext(os.path.basename(f))[0]]; c = dd[k]
@@ -266,7 +268,7 @@ def main():
     for L in S.values():
         for x in L: x.append(round((x[2] - x[3]) * x[1] / (x[1] + K), 2))
         L.sort(key=lambda x: -x[4])
-    out = {'patch': '26.24', 'date': '2026-12-24', 'K': K, 'A': sorted(A.values(), key=lambda a: -a.get('w', 0)), 'C': sorted(C.values(), key=lambda c: c['n']), 'S': S}
+    out = {'patch': patch, 'dd': ddj['version'], 'date': str(datetime.date.fromtimestamp(os.path.getmtime(os.path.join(SRC, 'mm_aug.html')))), 'K': K, 'A': sorted(A.values(), key=lambda a: -a.get('w', 0)), 'C': sorted(C.values(), key=lambda c: c['n']), 'S': S}
     # 자체 검사
     assert tau2 > 0 and worst < .5, (tau2, worst)
     T = ' '.join(a['t'] + a['tj'] for a in A.values())
@@ -274,9 +276,11 @@ def main():
     assert not re.search(r'@|\{\{|�|%i:|<(?!/?s\b)', T), '효과문에 덜 풀린 칸'
     assert all(len(re.sub(r'<[^>]+>', '', a[k])) >= 10 for a in A.values() for k in ('t', 'tj')), '빈 효과'
     assert all(a[k].count('<s ') == a[k].count('</s>') for a in A.values() for k in ('t', 'tj')), '태그 짝'
-    assert len(C) == len(dd) == 173 and all(len(L) > 30 for L in S.values()) and not unknown, (len(C), unknown)
+    assert len(C) == len(dd) >= 173 and all(len(L) > 30 for L in S.values()) and not unknown, (len(C), unknown)
     listed = {int(x) for x in re.findall(r'\[\[(\d+)\]\]', tab)}
-    assert len(listed) == 235 and {i for i in listed if 'w' not in A[i]} == {1337}, '승률표 누락'   # 1337(왕의 증강)만 사이트가 승률을 숨김
+    hidden = {int(x) for x in re.findall(r'\[\[(\d+)\]\]\|[^|]+(?:\|—){5}\|', tab)}   # 사이트가 승률을 숨긴 줄(값이 전부 —)
+    lost = {i for i in listed if 'w' not in A.get(i, {})} - hidden
+    assert len(listed) >= 200 and len(hidden) <= 3 and not lost, f'승률표 누락: 전체 {len(listed)}, 숨김 {hidden}, 못 읽음 {lost}'
     for a in A.values():  # 전체 표본 수 = 챔피언별 합과 맞아야 함
         n = sum(x[1] for L in S.values() for x in L if x[0] == a['i']); a['_n'] = n
     off = [(a['n'], a.get('g'), a['_n']) for a in A.values() if a.get('g') and abs(a['g'] - a['_n']) > max(5, a['g'] * .02)]
