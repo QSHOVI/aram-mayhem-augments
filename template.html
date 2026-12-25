@@ -3,15 +3,264 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-ja="メイヘム · オーグメント図鑑">증바람 · 증강 도감</title>
 <meta property="og:type" content="website"><meta property="og:url" content="https://qshovi.github.io/aram-mayhem-augments/"><meta property="og:title" content="メイヘム オーグメント図鑑 · 증바람 증강 도감"><meta property="og:description" content="オーグメントの効果と、チャンピオン別のおすすめが分かります · 증강 효과와 챔피언별 추천을 한눈에"><meta property="og:image" content="https://qshovi.github.io/aram-mayhem-augments/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
-:root{color-scheme:dark;--bg:#191919;--surface:#202020;--line:#383838;--text:#efefef;--muted:#9c9c9c;--good:#338ced;--bad:#eb6263}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:5px;padding:7px 10px}button:hover{background:#303030}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}button[aria-pressed=true]{background:#363636;border-color:#9c9c9c;color:#fff}input,select{background:#242424;border:1px solid #454545;border-radius:5px;padding:8px 10px;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:24px;line-height:1.2;letter-spacing:-.035em}h2{font-size:19px;letter-spacing:-.035em}h3{font-size:16px}.muted,small{color:var(--muted)}.muted{font-size:13px}small{font-size:12px}.wrap{width:min(100%,1600px);margin:auto;padding:20px 24px}.mast{border-bottom:1px solid var(--line)}.mast .wrap{padding-bottom:0}.topline{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}.patch{font-size:13px;color:var(--muted)}.patch strong{color:var(--text)}.tabs{display:flex;gap:5px;margin-top:16px}.tabs button{border:0;border-radius:0;padding:11px 22px;border-bottom:2px solid transparent;color:var(--muted)}.tabs button[aria-pressed=true]{background:none;border-bottom-color:var(--text);color:#fff;font-weight:700}.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.gradefilters{display:flex;gap:4px;flex-wrap:wrap}.filters input{flex:1 1 230px}.filters select{max-width:100%}.statsline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:13px;color:var(--muted)}.aug-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}.aug-layout.selected{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.panel{min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:7px}.panel>header{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:14px 16px}.aug-list{display:grid;min-width:0}.aug-row{display:grid;grid-template-columns:minmax(142px,0.9fr) minmax(0,2fr) minmax(100px,.75fr);gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;align-items:start;padding:12px;min-width:0;background:transparent}.aug-row:last-child{border-bottom:0}.aug-row[aria-pressed=true]{background:#303030;border-bottom-color:var(--line)}.namecell{display:flex;align-items:center;gap:9px;min-width:0}.namecell>div{min-width:0}.name{font-weight:750;overflow-wrap:anywhere;line-height:1.35}.icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;position:relative;border-radius:5px;overflow:hidden;background:#343434;color:#bdbdbd;font-weight:bold}.icon img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.badge{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:11px;line-height:1.5;margin-top:3px}.rank0{color:#bbb}.rank1{color:#ecca71}.rank2{color:#c4a0eb}.effect{font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;color:var(--text)}.effect .ap{color:#9ac6ff}.effect .ad{color:#ffb18b}.effect .td{color:#fff}.effect .hp{color:#9addad}.effect .sh{color:#c8c8ed}.effect .ms{color:#aadbd8}.effect .cc{color:#e0b1fc}.effect .kw{font-weight:700}.effect .gd{color:#ecca71}.effect .ru{color:#a9a9a9;font-size:.9em}.metric{display:grid;gap:3px;font-variant-numeric:tabular-nums;min-width:0}.metricline{display:flex;gap:7px;align-items:center;min-width:0;justify-content:space-between}.metricline strong{white-space:nowrap;font-size:14px}.bar{height:10px;flex:1;position:relative;background:#292929;border-radius:2px;min-width:20px;overflow:hidden}.bar::after{position:absolute;content:"";width:1px;left:50%;top:0;bottom:0;background:#8c8c8c}.bar span{position:absolute;top:1px;bottom:1px;border-radius:1px}.tier{padding:1px 5px;border:1px solid #5c5c5c;border-radius:3px;font-weight:750;font-size:12px}.substats{word-break:keep-all;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.detail{padding:16px;min-width:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}.detail-header{display:flex;align-items:start;justify-content:space-between;gap:10px}.detail-title{display:flex;align-items:center;gap:12px;min-width:0}.detail-title .icon{width:54px;height:54px;flex-basis:54px}.detail .effect{margin:13px 0}.detail .headline-stat{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:16px}.group{margin-top:17px}.group h3{margin-bottom:7px}.sorts{display:flex;gap:5px;flex-wrap:wrap}.sorts button{font-size:12px}.rec-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(90px,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}.rec-row button{border:0;padding:3px 0;text-align:left;min-width:0}.rec-row .icon{height:28px;width:28px;flex-basis:28px}.rec-row .name{font-size:13px}.rec-row:last-child{border-bottom:0}.low{color:#a2a2a2;opacity:.76}.sample{font-size:11px;color:#bcbcbc;white-space:normal}.empty{padding:24px;text-align:center;color:var(--muted)}.champ-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.champ-controls input{flex:1 1 240px}.shortcut-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:8px 0}.champ-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;max-height:300px;overflow-y:auto;padding:4px}.champ-choice{padding:8px 4px;display:grid;justify-items:center;gap:5px;min-width:0;font-size:13px;line-height:1.2;overflow-wrap:anywhere}.champ-choice .icon{height:42px;width:42px;flex-basis:auto}.champ-info{margin-top:18px;padding:14px}.champ-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}.champ-summary .icon{width:58px;height:58px;flex-basis:58px}.overall{margin-left:auto;min-width:120px}.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:9px 0 20px}.column{min-width:0;border:1px solid var(--line);border-radius:5px;padding:10px}.column .rec-row{grid-template-columns:minmax(0,1fr) minmax(80px,.75fr)}.coltitle{margin-bottom:5px}.aug-rec{border-bottom:1px solid var(--line);padding:5px 0}.aug-rec:last-child{border-bottom:0}.aug-rec .rec-row{border:0}.aug-rec summary{cursor:pointer;font-size:12px;color:var(--muted)}.aug-rec details .effect{padding:6px 0}.allbox{margin-top:17px}.table-header,.table-row{display:grid;grid-template-columns:minmax(130px,2fr) repeat(4,minmax(75px,1fr));gap:9px;align-items:center;min-width:0}.table-header{padding:9px 4px;border-bottom:1px solid var(--line)}.table-header button{font-size:12px;padding:6px 3px}.table-row{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;font-size:13px;font-variant-numeric:tabular-nums}.table-row .namecell{border:0;text-align:left;padding:0}.table-row .icon{height:28px;width:28px;flex-basis:28px}.table-row .name{font-size:13px}.table-row strong{white-space:nowrap}.cell-caption{display:none}.foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding:15px 0;margin:18px 0 0}:lang(ja) body{font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,system-ui,sans-serif}.lang{font-size:13px;margin-left:10px}.start{max-width:1100px}.start>section{margin-bottom:32px}.start h2{margin-bottom:10px}.start ul,.start ol{margin:0;padding-left:1.4em;display:grid;gap:7px}.start p,.start li,.start dd{overflow-wrap:anywhere}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.play{padding:14px 16px}.play h3{margin-bottom:4px}.start .cards{align-items:start}.start-champ{padding:16px}.start-champ>summary{cursor:pointer;list-style:none;display:grid;gap:10px}.start-champ>summary::-webkit-details-marker{display:none}.start-champ>summary .hint::before{content:"▸ "}.start-champ[open]>summary .hint::before{content:"▾ "}.start-champ .aug-list{gap:12px;margin:12px 0}.cmp form{margin:9px 0}.cmp input{width:min(100%,420px)}.cmp-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}.cmp-row .aug-rec{border:0}.cmp-row>strong,.cmp-row>button{margin-top:9px}.cmp-row .rec-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.start-champ .detail-title .icon{width:48px;height:48px;flex-basis:48px}.start-aug{border-top:1px solid var(--line);padding-top:9px}.start-aug .icon{width:32px;height:32px;flex-basis:32px}.start-aug .badge{margin:0 0 0 6px}.start-aug details{margin-top:4px}.start-aug summary{cursor:pointer;font-size:12px;color:var(--muted)}.words{margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 24px}.words dt{font-weight:750}.words dd{margin:0;color:#c4c4c4;font-size:14px}.start>section>.muted{margin-bottom:12px}.route-note{padding-bottom:10px}.sr{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden} [hidden]{display:none!important}
-@media(max-width:1100px){.aug-layout.selected{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.aug-layout.selected .aug-row{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.aug-layout.selected .aug-row .effect{grid-row:2;grid-column:1/-1}.column .rec-row{grid-template-columns:minmax(0,1fr);gap:3px}}
-@media(max-width:760px){.detail{position:static;max-height:none}.wrap{padding:15px 12px}.mast .wrap{padding-bottom:0}h1{font-size:21px}.tabs button{padding:10px 18px}.aug-layout.selected{display:block}.aug-layout.selected .aug-main{display:none}.aug-row{grid-template-columns:minmax(0,1fr) minmax(98px,.6fr);gap:7px;padding:10px}.aug-row .effect{grid-row:2;grid-column:1/-1}.columns{grid-template-columns:1fr}.column .rec-row{grid-template-columns:minmax(0,1fr) minmax(80px,.75fr)}.champ-picker{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));max-height:235px}.champ-info{padding:10px}.table-header{display:flex;flex-wrap:wrap;gap:4px}.table-header button{flex:1 0 80px}.table-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px 3px}.table-row .namecell{grid-column:1/-1}.cell-caption{display:block;color:var(--muted);font-size:11px}.overall{margin-left:0;width:100%}}
-@media(max-width:400px){.tabs button{padding:10px 9px}.wrap{padding-left:10px;padding-right:10px}.gradefilters button{padding:6px 7px;font-size:13px}.detail{padding:12px}.rec-row{grid-template-columns:minmax(0,1fr) minmax(90px,1fr)}.cmp-row{grid-template-columns:28px minmax(0,1fr) auto;gap:5px}.cmp-row .rec-row{grid-template-columns:minmax(0,1fr)}.table-row .metricline{gap:3px}.table-row .metricline strong{font-size:12px}}
+
+:root {color-scheme:dark;--bg:#101820;--surface:#182633;--panel:#202f3d;--line:#46596b;--text:#f1f4f7;--muted:#bac7d3;--good:#69b7ff;--bad:#ff9291;--silver:#b7c8d7;--gold:#d8b66c;--prism:#d2b6e9}
+* {box-sizing:border-box}
+html {scrollbar-gutter:stable}
+body {margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif;overflow-wrap:anywhere}
+:lang(ko) body {word-break:keep-all}
+:lang(ja) body {font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,system-ui,sans-serif}
+button,input,select {font:inherit;color:inherit;min-width:0;min-height:44px}
+button {cursor:pointer;background:#223241;border:1px solid #677b8e;border-radius:2px;padding:9px 14px}
+button:hover {background:#34495b;border-color:#a5b9cb}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,article:focus-visible {outline:3px solid #c5e6ff;outline-offset:3px}
+button[aria-pressed=true] {background:#354b60;border-color:#b7d4ee;color:#fff;font-weight:700}
+input,select {background:#172430;border:1px solid #71859a;border-radius:2px;padding:8px 12px}
+input::placeholder {color:#b4c2ce;opacity:1}
+h1,h2,h3,p {margin:0}
+h1 {font-size:25px;line-height:1.3;letter-spacing:-.025em}
+h2 {font-size:26px;line-height:1.35}
+h3 {font-size:19px;line-height:1.4}
+small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.55}
+.wrap {width:min(100%,1440px);margin:auto;padding:18px 32px}
+.mast {border-bottom:2px solid #8293a4;background:#111e2b}
+.mast .wrap {padding-top:14px;padding-bottom:0}
+.topline {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eyebrow {font-size:13px;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.patch,.lang {font-size:13px}
+.patch {color:var(--muted)}
+.lang {margin-left:12px}
+.tabs {display:flex;gap:4px;margin-top:8px}
+.tabs button {border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);padding:8px 28px;white-space:nowrap}
+.tabs button[aria-pressed=true] {background:#24384b;border-bottom-color:#b4daf5;color:#fff}
+.main-title {margin-bottom:18px}
+.filters,.champ-controls,.gradefilters,.shortcut-row,.sorts {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filters,.champ-controls {margin-bottom:14px}
+.filters input,.champ-controls input {flex:1 1 220px}
+.filters select,.champ-controls select {max-width:100%}
+.statsline {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;color:var(--muted);font-size:13px}
+.panel {min-width:0;border:1px solid var(--line);background:var(--surface)}
+.namecell {display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.namecell>div {min-width:0}
+.name {font-weight:700;line-height:1.4}
+.icon {width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;position:relative;overflow:hidden;background:#293b4b;color:#e1eaf2;font-weight:bold}
+.icon img {position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.badge {display:inline-block;border:1px solid currentColor;padding:1px 8px;font-size:13px;line-height:1.5;font-weight:700}
+.rank0 {color:#c8d5e1}
+.rank1 {color:#efcd82}
+.rank2 {color:#e3bdf5}
+.champ-picker,.favorites,.match-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.favorites {grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin:10px 0 24px}
+.champ-choice {display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 3px;min-width:0;line-height:1.35;font-size:15px}
+.champ-choice .icon {width:72px;height:72px;flex-basis:auto}
+.favorites .icon {width:100px;height:100px}
+.favorites .champ-choice {border-color:#adbdca}
+.hero {min-height:270px;position:relative;isolation:isolate;display:flex;align-items:flex-end;overflow:hidden;border:1px solid #627c90;background:#101b26;margin-bottom:14px}
+.hero-art {position:absolute;top:0;right:0;width:72%;height:100%;object-fit:cover;object-position:center 22%;z-index:-2}
+.hero::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101b26 28%,#101b26b3 40%,transparent 60%)}
+.hero-content {position:relative;width:min(100%,520px);padding:17px 24px;display:grid;gap:6px}
+.hero h2 {font-size:clamp(32px,5vw,46px);color:#fff;text-shadow:0 2px 4px #101820}
+.hero-roles {color:#e5edf4;font-weight:600}
+.hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:5px}
+.hero-actions button {background:#192b3add;border-color:#9bafc1}
+.hero-actions button[aria-pressed=true] {color:#f5d78b}
+.choice-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.choice-tabs button {text-wrap:balance;font-weight:700;min-height:49px;border-bottom-width:3px}
+.choice-tabs button:nth-child(1) {border-bottom-color:var(--silver)}
+.choice-tabs button:nth-child(2) {border-bottom-color:var(--gold)}
+.choice-tabs button:nth-child(3) {border-bottom-color:var(--prism)}
+.choice-tabs button[aria-pressed=true] {background:#40566a}
+.card-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;margin:10px 0}
+.card-grid:has(.card-detail:not([hidden])) {align-items:start}
+.card-grid.compact-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:13px}
+.aug-card {--metal:linear-gradient(145deg,#e6eef6,#8799ac 35%,#c8d8e4 65%,#647688);position:relative;min-width:0;padding:3px;display:flex;flex-direction:column;background:var(--metal);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.aug-card.grade1 {--metal:linear-gradient(145deg,#f8dea0,#a08040 34%,#d8bd7d 66%,#886832)}
+.aug-card.grade2 {--metal:linear-gradient(140deg,#b8e6ec,#bea4e5 24%,#e6a8c5 45%,#e9d3a7 66%,#b5d8ca 83%,#a6bee7)}
+.card-inner {flex:1;min-width:0;display:flex;flex-direction:column;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);background:linear-gradient(155deg,#223344 0%,#172431 55%,#1b2a37 100%);padding:17px;gap:9px}
+.card-top {display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.card-top .icon {width:96px;height:96px;flex-basis:96px;border:1px solid #788da2}
+.card-head {min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:7px}
+.card-head h3 {font-size:21px;min-height:2.5em;display:grid;align-items:center;line-height:1.25}
+.card-head .badge {margin:0}
+.rating {display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;min-height:28px;font-weight:700;font-size:16px}
+.ticks {display:inline-flex;gap:4px}
+.ticks i {display:block;width:19px;height:9px;background:#15212b;border:1px solid #8295a6}
+.ticks i.on {background:#a7d2f4;border-color:#c7e2f7}
+.rating.negative {color:#ffb0ae}
+.rating.insufficient {color:var(--muted)}
+.effect {font-size:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);min-width:0}
+.effect .ap {color:#a9d3ff}
+.effect .ad {color:#ffc1a2}
+.effect .td {color:#fff}
+.effect .hp {color:#a6e4b6}
+.effect .sh {color:#ddd6ff}
+.effect .ms {color:#b3e6e0}
+.effect .cc {color:#e6baff}
+.effect .kw {font-weight:700}
+.effect .gd {color:#f4d48f}
+.effect .ru {color:#c2cbd5;font-size:max(13px,.9em)}
+.effect-short {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;min-height:calc(6 * 1.65em)}
+.card-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.card-actions button {flex:1;font-weight:700;background:#2a3d50;border-color:#7e94a9}
+.card-actions button:first-child {flex:2 1 auto}
+.card-actions button:hover {background:#3b536a}
+.card-detail {border-top:1px solid #52697f;padding-top:14px;display:grid;gap:13px}
+.card-detail>button {width:100%;text-align:left}
+.aug-card.compact .card-inner {padding:16px;gap:10px}
+.aug-card.compact .card-top .icon {width:88px;height:88px;flex-basis:88px}
+.aug-card.compact .card-head h3 {font-size:20px}
+.compact .effect {font-size:15px}
+.compact .effect-short {min-height:calc(6 * 1.65em)}
+.best .card-inner {background:linear-gradient(155deg,#31485a,#1d2d3b)}
+.compare-rank {font-weight:750;text-align:center;border-bottom:1px solid #71879c;padding:0 0 7px;color:#d7e9f8}
+.best .compare-rank {color:#f7d794}
+.graph {display:grid;gap:14px;padding:16px;background:#121e29;border:1px solid #526579}
+.graph h3 {font-size:20px;word-break:keep-all}
+.duel {display:grid;gap:5px}
+.duel-label {display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px}
+.duel-label strong {white-space:nowrap;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.duel-track {position:relative;height:22px;background:#2a3b4b}
+.duel-track::after {content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#dbe5ee}
+.duel-track i {position:absolute;top:0;bottom:0}
+.duel-track .good {background:var(--good)}
+.duel-track .bad {background:var(--bad)}
+.duel-track .base {background:#94a5b5}
+.axis-ticks {display:grid;grid-template-columns:1fr auto 1fr;font-size:13px;color:var(--muted);margin-top:-6px}
+.axis-ticks span:last-child {text-align:right}
+.fold {margin-top:20px;background:#182634;border:1px solid #526579}
+.fold>summary {cursor:pointer;min-height:50px;padding:13px 16px;font-size:18px;font-weight:700;list-style-position:inside}
+.fold>div {padding:0 16px 16px}
+.section-row {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.empty {padding:25px 10px;text-align:center;color:var(--muted);grid-column:1/-1}
+.compare form {display:grid;gap:8px;margin:12px 0}
+.compare input {width:min(100%,550px)}
+.compare .shortcut-row button {font-size:15px}
+.compare .shortcut-row .badge {margin-left:5px}
+.aug-detail-head {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.aug-main-card {max-width:720px;margin:auto}
+.aug-main-card .effect-short {min-height:0}
+#aug-detail>.relations {max-width:720px;margin:24px auto}
+.match-grid {grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
+.match-grid .icon {width:82px;height:82px}
+.relations {margin-top:25px}
+.relations>h3 {margin-top:20px}
+.scores {display:grid;gap:9px}
+.rec-row {display:grid;grid-template-columns:minmax(115px,.6fr) minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rec-row button {text-align:left;min-width:0}
+.rec-row .icon {height:40px;width:40px;flex-basis:40px}
+.metric {display:grid;gap:4px;font-variant-numeric:tabular-nums;min-width:0}
+.metricline {display:flex;gap:10px;align-items:center;min-width:0;justify-content:space-between}
+.metricline strong {white-space:nowrap;font-size:15px}
+.bar {height:14px;flex:1;position:relative;background:#33485a;border-radius:0;min-width:25px;overflow:hidden}
+.bar::after {position:absolute;content:"";width:1px;left:50%;top:0;bottom:0;background:#a0afbe}
+.bar span {position:absolute;top:1px;bottom:1px}
+.tier {border:1px solid #8296a8;padding:1px 6px;font-weight:700}
+.low {color:#bac7d3}
+.table-header,.table-row {display:grid;grid-template-columns:minmax(160px,2fr) repeat(4,minmax(78px,1fr));gap:12px;align-items:center;min-width:0}
+.table-header {padding:12px 0;border-bottom:1px solid var(--line)}
+.table-header button {font-size:13px;padding:6px 4px}
+.table-row {border-bottom:1px solid var(--line);padding:8px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.table-row .namecell {background:transparent;border-color:transparent;padding:5px 0}
+.table-row .icon {height:36px;width:36px;flex-basis:36px}
+.cell-caption {display:none}
+.start {max-width:1250px}
+.start>section {margin-bottom:32px}
+.start h2 {margin-bottom:12px}
+.start ul,.start ol {margin:0;padding-left:1.5em;display:grid;gap:9px}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.play,.start-champ {padding:18px}
+.play h3 {margin-bottom:6px}
+.start-champ>summary {cursor:pointer;min-height:44px;display:grid;gap:10px;list-style:none}
+.start-champ>summary::-webkit-details-marker {display:none}
+.start-champ>summary .hint::before {content:"▸ "}
+.start-champ[open]>summary .hint::before {content:"▾ "}
+.start-champ .card-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.start-champ .detail-title {display:flex;gap:10px;align-items:center}
+.start-champ .detail-title .icon {width:64px;height:64px;flex-basis:64px}
+.start-champ .card-inner {padding:12px}
+.start-champ .effect-short {min-height:0}
+.start-champ .card-head h3 {min-height:0}
+.start-champ .card-top .icon {width:88px;height:88px;flex-basis:88px}
+.why {color:#c8dee9;font-size:15px}
+.words {margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 25px}
+.words dt {font-weight:750}
+.words dd {margin:0;color:var(--muted)}
+.start>section>.muted {margin-bottom:15px}
+.foot {font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:17px 0;margin-top:28px}
+.sr {position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}
+[hidden] {display:none!important}
+@media(max-width:1000px) {
+  .wrap {padding:20px 22px}
+  .card-grid {gap:10px}
+  .card-inner {padding:15px}
+  .card-head h3 {font-size:20px}
+  .start-champ .card-grid {grid-template-columns:1fr}
+}
+@media(max-width:760px) {
+  .wrap {padding:16px 12px}
+  h1 {font-size:21px}
+  .tabs {gap:0}
+  .tabs button {flex:1;padding:10px 6px;font-size:15px}
+  .hero {min-height:235px}
+  .hero-art {width:100%;object-position:55% 20%}
+  .hero::before {background:linear-gradient(0deg,#101b26f5 0%,#101b26c9 38%,#101b2630 80%,transparent)}
+  .hero-content {padding:14px}
+  .hero-actions button {padding:9px 10px}
+  .choice-tabs {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .choice-tabs button {min-height:48px;padding:8px}
+  .champ-picker {grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+  .favorites {grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
+  .champ-choice {font-size:13px;letter-spacing:-.04em;padding:8px 1px}
+  .champ-choice .icon {width:64px;height:64px}
+  .favorites .champ-choice .icon {width:80px;height:80px}
+  .card-grid,.card-grid.compact-grid,.start-champ .card-grid {grid-template-columns:1fr}
+  .card-inner,.aug-card.compact .card-inner {padding:15px;gap:12px}
+  .card-top {display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;text-align:left}
+  .card-top .icon,.aug-card.compact .card-top .icon {width:88px;height:88px;flex-basis:88px}
+  .card-head {align-items:flex-start}
+  .card-head h3 {min-height:0}
+  .rating {justify-content:flex-start}
+  .effect-short,.compact .effect-short {min-height:0}
+  .fold>div {padding:0 9px 10px}
+  .rec-row {grid-template-columns:minmax(0,1fr);gap:4px}
+  .table-header {display:flex;flex-wrap:wrap;gap:6px}
+  .table-header button {flex:1 0 85px}
+  .table-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .table-row .namecell {grid-column:1/-1}
+  .cell-caption {display:block;color:var(--muted);font-size:13px}
+}
+@media(prefers-reduced-motion:reduce) {
+  * {scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
 </style></head>
-<body><header class="mast"><div class="wrap"><div class="topline"><div><div class="eyebrow" data-ja="ランダムミッド: メイヘム">칼바람 나락 : 아수라장</div><h1 data-ja="メイヘム オーグメント図鑑">증바람 증강 도감</h1></div><div><span class="patch" id="patch"></span><button type="button" id="lang" class="lang"></button></div></div><nav class="tabs" aria-label="화면 선택" data-ja-label="画面の切り替え"><button type="button" id="tab-start" data-ja="はじめて">처음이에요</button><button type="button" id="tab-aug" data-ja="オーグメント">증강</button><button type="button" id="tab-champ" data-ja="チャンピオン">챔피언</button></nav></div></header>
-<main class="wrap"><section id="start-screen" class="start" hidden></section><section id="aug-screen"><div class="aug-layout" id="aug-layout"><div class="aug-main"><div class="filters"><div class="gradefilters" id="grades"></div><label class="sr" for="aug-search" data-ja="名前・効果で検索">이름 · 효과 검색</label><input id="aug-search" type="search" placeholder="증강 이름 · 효과 검색" data-ja-ph="オーグメント名・効果で検索"><label class="sr" for="aug-sort" data-ja="オーグメントの並べ替え">증강 정렬</label><select id="aug-sort"><option value="w" data-ja="勝率が高い順">승률 높은 순</option><option value="p" data-ja="選択率が高い順">많이 고른 순</option><option value="n" data-ja="名前順">이름순</option></select></div><div class="statsline"><span id="aug-count" aria-live="polite"></span><span data-ja="勝率の基準線 50%">승률 기준선 50%</span></div><div class="panel aug-list" id="aug-list"></div></div><aside id="aug-detail" class="panel detail" hidden aria-label="증강 상세" data-ja-label="オーグメントの詳細"></aside></div></section>
-<section id="champ-screen" hidden><div class="champ-controls"><label class="sr" for="champ-search" data-ja="チャンピオン名で検索">챔피언 이름 검색</label><input id="champ-search" type="search" placeholder="챔피언 이름 · 초성 · 영어 검색" data-ja-ph="チャンピオン名・英語名で検索"><label class="sr" for="champ-role" data-ja="ロールで絞り込み">역할 필터</label><select id="champ-role"><option value="" data-ja="すべてのロール">모든 역할</option></select></div><div id="shortcuts" class="shortcut-row"></div><div class="statsline"><span id="champ-count" aria-live="polite"></span><span data-ja="チャンピオンを選択">챔피언 선택</span></div><div id="champ-picker" class="champ-picker"></div><section id="champ-detail" class="panel champ-info" hidden></section></section>
+<body><header class="mast"><div class="wrap"><div class="topline"><div><div class="eyebrow" data-ja="ランダムミッド: メイヘム">칼바람 나락 : 아수라장</div><h1 data-ja="メイヘム オーグメント図鑑">증바람 증강 도감</h1></div><div><span class="patch" id="patch"></span><button type="button" id="lang" class="lang"></button></div></div><nav class="tabs" aria-label="화면 선택" data-ja-label="画面の切り替え"><button type="button" id="tab-champ" data-ja="チャンピオン">챔피언</button><button type="button" id="tab-aug" data-ja="オーグメント">증강</button><button type="button" id="tab-start" data-ja="はじめて">처음이에요</button></nav></div></header>
+<main class="wrap">
+<section id="start-screen" class="start" hidden></section>
+<section id="aug-screen" hidden>
+  <div id="aug-main">
+    <h2 class="main-title" data-ja="オーグメント図鑑">증강 도감</h2>
+    <div class="filters">
+      <div class="gradefilters" id="grades"></div>
+      <label class="sr" for="aug-search" data-ja="名前・効果で検索">이름 · 효과 검색</label>
+      <input id="aug-search" type="search" placeholder="증강 이름 · 효과 검색" data-ja-ph="オーグメント名・効果で検索">
+      <label class="sr" for="aug-sort" data-ja="オーグメントの並べ替え">증강 정렬</label>
+      <select id="aug-sort"><option value="w" data-ja="勝率が高い順">승률 높은 순</option><option value="p" data-ja="選択率が高い順">많이 고른 순</option><option value="n" data-ja="名前順">이름순</option></select>
+    </div>
+    <div class="statsline"><span id="aug-count" aria-live="polite"></span></div>
+    <div class="card-grid compact-grid" id="aug-list"></div>
+  </div>
+  <section id="aug-detail" hidden aria-label="증강 상세" data-ja-label="オーグメントの詳細"></section>
+</section>
+<section id="champ-screen" hidden>
+  <div id="champ-main">
+    <h2 class="main-title" data-ja="どのチャンピオンを使う？">어떤 챔피언이에요?</h2>
+    <div class="champ-controls"><label class="sr" for="champ-search" data-ja="チャンピオン名で検索">챔피언 이름 검색</label><input id="champ-search" type="search" placeholder="챔피언 이름 · 초성 · 영어 검색" data-ja-ph="チャンピオン名・英語名で検索"><label class="sr" for="champ-role" data-ja="ロールで絞り込み">역할 필터</label><select id="champ-role"><option value="" data-ja="すべてのロール">모든 역할</option></select></div>
+    <div id="shortcuts"></div>
+    <div class="statsline"><span id="champ-count" aria-live="polite"></span></div>
+    <div id="champ-picker" class="champ-picker"></div>
+  </div>
+  <section id="champ-detail" hidden></section>
+</section>
 <footer class="foot"><p data-ja="勝率の出典: mayhemmeta.com· 効果: ゲームデータ · 勝率は一緒に出た結果であり、オーグメント単体の効果ではありません">승률 출처: mayhemmeta.com · 효과: 게임 데이터 · 승률은 함께 나온 결과라 증강 효과만의 값은 아님</p><p data-ja="Riot Gamesの公式サイトではなく、Riot Gamesの承認を受けたものでもない個人制作のページです。League of LegendsはRiot Games, Inc.の商標です。">Riot Games의 공식 사이트가 아니며 승인·후원을 받지 않은 개인 제작 페이지입니다. League of Legends는 Riot Games, Inc.의 상표입니다.</p></footer></main>
 <script>const D=/*DATA*/{}/*END*/;</script>
 <script>
@@ -31,56 +280,238 @@ function namecell(item,isChamp,withBadge){return add(el('div','namecell'),icon(i
 function effect(txt){const root=el('div','effect'),stack=[root];const re=/<s (ap|ad|td|hp|sh|ms|cc|kw|gd|ru)>|<\/s>/g;let m,last=0;while((m=re.exec(String(txt||'')))){stack[stack.length-1].append(document.createTextNode(txt.slice(last,m.index)));if(m[1]){const node=el('span',m[1]);stack[stack.length-1].append(node);stack.push(node)}else if(stack.length>1)stack.pop();else root.append(document.createTextNode(m[0]));last=re.lastIndex}stack[stack.length-1].append(document.createTextNode(String(txt||'').slice(last)));return root}
 function bar(v,base,range){const b=el('span','bar');b.setAttribute('aria-hidden','true');const p=el('span');const d=v-base,w=Math.min(50,Math.abs(d)/range*50);p.style.width=w+'%';p.style.left=(d<0?50-w:50)+'%';p.style.background=d<0?'#eb6263':'#338ced';b.append(p);return b}
 function metric(v,isWin,sub){const m=el('div','metric');const l=el('div','metricline');add(l,Number.isFinite(v)?bar(v,isWin?50:0,10):null,el('strong','',isWin?pct(v):pp(v)));add(m,l,sub?el('div','substats',sub):null);return m}
-function augmentStats(a){const m=el('div','metric');if(!Number.isFinite(a.w)){return add(m,el('span','muted',noStats))}const l=el('div','metricline');add(l,bar(a.w,50,10),el('strong','',pct(a.w)),el('span','tier',a.tier||'—'));return add(m,l,el('div','substats',t('픽률 ','選択率 ')+pct(a.p)+' · '+games(a.g)))}
+function augmentStats(a){const m=el('div','metric');if(!Number.isFinite(a.w)){return add(m,el('span','muted',noStats))}const l=el('div','metricline');add(l,bar(a.w,50,10),el('strong','',pct(a.w)),el('span','tier',a.tier?a.tier+t(' 티어','ティア'):'—'));return add(m,el('strong','',t('모든 챔피언 평균 승률','全チャンピオンの平均勝率')),l,el('div','substats',t('픽률 ','選択率 ')+pct(a.p)+' · '+games(a.g)))}
 function rowStats(r,win){return metric(win?r[2]:r[4],win,(win?up+' '+pp(r[4]):t('고르면 ','選択時 ')+pct(r[2]))+t(' · 안 고르면 ',' · 非選択時 ')+pct(r[3])+' · '+games(r[1]))}
 function initial(s){const ks='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';return Array.from(s).map(x=>{const n=x.charCodeAt(0)-0xac00;return n>=0&&n<11172?ks[Math.floor(n/588)]:x}).join('')}
 const searchA=new Map(A.map(a=>[a,norm(a.n+' '+plain(a.t))])),searchC=new Map(C.map(c=>[c,[norm(c.n),norm(c.id),norm(initial(c.n))]]));
-let screen='aug',selected=null,grade=-1,detailSort='score',tableSort='score',tableDir=-1,lastAug=null,lastChamp=null;
-let routeFocus=false,listY=0;const narrow=matchMedia('(max-width:760px)');function go(to,key){if(screen==='aug'&&(!selected||!narrow.matches))listY=scrollY;routeFocus=true;const next='#'+to+(key!==null&&key!==undefined?'='+key:'');if(location.hash===next){route()}else location.hash=next}
+
+let screen='champ',selected=null,grade=-1,detailSort='score',tableSort='score',tableDir=-1,lastAug=null,lastChamp=null;
+let champChoice=0,expandedRecommendations=false,cmp=[],cmpFor=null;
+const positions=new Map();let currentRoute=null,routeFocus=false;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function go(to,key){
+  if(currentRoute)positions.set(currentRoute,scrollY);
+  routeFocus=true;
+  const next='#'+to+(key!==null&&key!==undefined?'='+key:'');
+  if(location.hash===next)route();else location.hash=next;
+}
 function chooseAug(a){go('aug',a.i)}
 function chooseChamp(c){go('champ',c.k)}
 function setGrade(g){grade=g;renderGrades();renderAugList();$('grades').children[g+1].focus({preventScroll:true})}
 function renderGrades(){const p=$('grades');p.replaceChildren();for(let g=-1;g<3;g++){const count=g<0?A.length:A.filter(a=>a.r===g).length;p.append(btn((g<0?t('전체','すべて'):grades[g])+' '+count,()=>setGrade(g),grade===g))}}
 function compareA(a,b,k){if(k==='n')return collator.compare(a.n,b.n);const av=a[k],bv=b[k];if(!Number.isFinite(av))return Number.isFinite(bv)?1:collator.compare(a.n,b.n);if(!Number.isFinite(bv))return -1;return bv-av||collator.compare(a.n,b.n)}
-function renderAugList(){const q=norm($('aug-search').value),sort=$('aug-sort').value,rows=A.filter(a=>(grade<0||a.r===grade)&&searchA.get(a).includes(q)).sort((a,b)=>compareA(a,b,sort));$('aug-count').textContent=t('증강 ','オーグメント ')+num(rows.length)+t('개 / ','種 / ')+A.length+t('개','種');const frag=document.createDocumentFragment();for(const a of rows){const b=btn('',()=>chooseAug(a),screen==='aug'&&String(a.i)===selected);b.className='aug-row';add(b,namecell(a,false,true),effect(a.t),augmentStats(a));frag.append(b)}if(!rows.length)frag.append(el('div','empty',noHit));$('aug-list').replaceChildren(frag)}
-function relation(c,r,win){const row=el('div','rec-row'+(r[1]<100?' low':''));const b=btn('',()=>chooseChamp(c));b.append(namecell(c,true,false));const m=rowStats(r,win);if(r[1]<100)m.append(el('span','sample',fewGames));return add(row,b,m)}
-function renderAugDetail(){const p=$('aug-detail'),a=byA.get(selected);p.hidden=!a;$('aug-layout').classList.toggle('selected',!!a);p.scrollTop=0;if(!a){p.replaceChildren();return}const title=add(el('div','detail-title'),icon(a,false),add(el('div'),el('h2','',a.n),badge(a.r)));const h=add(el('header','detail-header'),title,btn(t('목록 보기','一覧に戻る'),()=>go('aug',null)));const sorts=add(el('div','sorts'),btn(t('이 증강으로 오른 폭','このオーグメントによる上昇幅'),()=>{detailSort='score';renderAugDetail()},detailSort==='score'),btn(t('승률 높은 순','勝率が高い順'),()=>{detailSort='win';renderAugDetail()},detailSort==='win'));const all=byAug.get(String(a.i))||[],key=detailSort==='win'?2:4,win=detailSort==='win';
-const eligible=all.filter(o=>o.r[1]>=100),top=eligible.filter(o=>win||o.r[4]>0).sort((x,y)=>y.r[key]-x.r[key]).slice(0,15),bottom=eligible.filter(o=>win||o.r[4]<0).sort((x,y)=>x.r[key]-y.r[key]).slice(0,8),low=all.filter(o=>o.r[1]<100).sort((x,y)=>y.r[key]-x.r[key]);
-function group(title,rows){const g=add(el('div','group'),el('h3','',title));for(const o of rows)g.append(relation(o.c,o.r,win));if(!rows.length)g.append(el('p','muted',none));return g}p.replaceChildren(h,effect(a.t),add(el('div','headline-stat'),augmentStats(a)),el('p','muted',scoreNote),sorts,group(t('잘 맞는 챔피언','相性の良いチャンピオン'),top),group(t('안 맞는 챔피언','相性の悪いチャンピオン'),bottom));if(win&&low.length)p.append(group(t('100판 미만 · 참고','100試合未満 · 参考'),low))}
+const eligible=r=>r&&r[1]>=100&&Number.isFinite(r[4]);
+function rating(r){
+  if(!eligible(r))return el('div','rating insufficient',t('자료 부족','データ不足'));
+  const score=r[4],count=score>=3?3:score>=1?2:score>-1?1:0;
+  const label=[t('비추천','避けたい'),t('무난','まずまず'),t('추천','おすすめ'),t('강력 추천','イチオシ')][count];
+  const ticks=el('span','ticks');ticks.setAttribute('aria-hidden','true');
+  for(let i=0;i<3;i++)ticks.append(el('i',i<count?'on':''));
+  return add(el('div','rating'+(count===0?' negative':'')),ticks,el('span','',label));
+}
+function differenceGraph(r){
+  const delta=r[2]-r[3],n=Math.round(Math.abs(delta));
+  const sentence=n===0?t('거의 차이 없어요','ほとんど差がない'):delta>0?t('100판이면 약 '+n+'판 더 이겼어요','100試合あたり約'+n+'勝多い'):t('100판이면 약 '+n+'판 덜 이겼어요','100試合あたり約'+n+'勝少ない');
+  const lim=Math.max(10,Math.ceil(Math.max(Math.abs(r[2]-50),Math.abs(r[3]-50))/10)*10);
+  const line=(label,value,cls)=>{
+    const fill=el('i',cls),w=Math.abs(value-50)/lim*50;
+    fill.style.width=w+'%';fill.style.left=(value<50?50-w:50)+'%';
+    const track=add(el('div','duel-track'),fill);track.setAttribute('aria-hidden','true');
+    return add(el('div','duel'),add(el('div','duel-label'),el('span','',label),el('strong','',value.toFixed(1)+'%')),track);
+  };
+  const ticks=add(el('div','axis-ticks'),el('span','',(50-lim)+'%'),el('span','',t('50% 반반','50% 五分')),el('span','',(50+lim)+'%'));
+  ticks.setAttribute('aria-hidden','true');
+  return add(el('div','graph'),el('h3','',sentence),line(t('골랐을 때 승률','選択時の勝率'),r[2],delta>=0?'good':'bad'),line(t('안 골랐을 때 승률','非選択時の勝率'),r[3],'base'),ticks);
+}
+function card(a,r,opts={}){
+  const {compact=false,atlas=false,atlasDetail=false,sameGrade=false,rank,remove,why,extra}=opts;
+  const article=el('article','aug-card grade'+a.r+(compact?' compact':'')+(rank===1?' best':''));
+  article.dataset.augment=String(a.i);
+  const inner=el('div','card-inner'),head=add(el('div','card-head'),el('h3','',a.n),sameGrade?null:badge(a.r),atlas||atlasDetail?null:rating(r));
+  const summary=effect(a.t);summary.classList.add('effect-short');
+  const details=el('div','card-detail');details.hidden=true;
+  const button=btn(t('자세히 보기','詳しく見る'),()=>{
+    if(atlas&&!atlasDetail){chooseAug(a);return}
+    const opening=details.hidden;
+    if(opening&&!details.firstChild){
+      details.append(effect(a.t));
+      if(!atlasDetail){
+        if(r&&Number.isFinite(r[2])&&Number.isFinite(r[3]))details.append(differenceGraph(r));
+        details.append(el('p','muted',r?games(r[1])+' · '+t('보정된 오른 폭 ','補正後の上昇幅 ')+pp(r[4])+(r[1]<100?' · '+fewGames:''):noStats));
+        details.append(btn(t('이 증강이 잘 맞는 챔피언','相性の良いチャンピオン'),()=>chooseAug(a)));
+      }else{
+        details.append(augmentStats(a));
+        if(extra)extra(details);
+      }
+    }
+    details.hidden=!opening;summary.hidden=opening;
+    button.textContent=opening?t('접기','閉じる'):t('자세히 보기','詳しく見る');
+    button.setAttribute('aria-expanded',String(opening));
+  });
+  button.setAttribute('aria-expanded','false');
+  if(atlas&&!atlasDetail)button.setAttribute('aria-label',a.n+' '+t('자세히 보기','詳しく見る'));
+  const actions=add(el('div','card-actions'),button);
+  if(remove){const b=btn(t('빼기','外す'),remove);b.setAttribute('aria-label',a.n+t(' 빼기','を外す'));actions.append(b)}
+  add(inner,rank!==undefined?el('div','compare-rank',rank===null?'—':rank+t('위','位')+(rank===1?' · '+t('가장 잘 맞아요','最も相性が良い'):'')):null,add(el('div','card-top'),icon(a,false),head),why?el('p','why',why):null,summary,details,actions);
+  article.append(inner);
+  if(atlas&&!atlasDetail){article.addEventListener('click',e=>{if(!e.target.closest('button'))chooseAug(a)});article.style.cursor='pointer'}
+  return article;
+}
+function cardGrid(list,compact=false,options={}){
+  const grid=el('div','card-grid'+(compact?' compact-grid':''));
+  for(const item of list){const a=item.a||byA.get(String(item.r[0]));if(a)grid.append(card(a,item.r,{compact,...options,...item.opts}))}
+  if(!grid.children.length)grid.append(el('p','empty',none));
+  return grid;
+}
+function renderAugList(){
+  const q=norm($('aug-search').value),sort=$('aug-sort').value;
+  const rows=A.filter(a=>(grade<0||a.r===grade)&&searchA.get(a).includes(q)).sort((a,b)=>compareA(a,b,sort));
+  $('aug-count').textContent=t('증강 ','オーグメント ')+num(rows.length)+t('개 / ','種 / ')+A.length+t('개','種');
+  const p=$('aug-list');p.replaceChildren(...rows.map(a=>card(a,null,{compact:true,atlas:true})));
+  if(!rows.length)p.append(el('p','empty',noHit));
+}
+function relation(c,r,win){
+  const row=el('div','rec-row'+(r[1]<100?' low':''));
+  const b=btn('',()=>chooseChamp(c));b.append(namecell(c,true,false));
+  const m=rowStats(r,win);if(r[1]<100)m.append(el('span','sample',fewGames));
+  return add(row,b,m);
+}
+function relationGroups(a,root){
+  const all=byAug.get(String(a.i))||[],win=detailSort==='win',key=win?2:4;
+  const decent=all.filter(o=>o.r[1]>=100),top=decent.filter(o=>win||o.r[4]>0).sort((x,y)=>y.r[key]-x.r[key]).slice(0,15),bottom=decent.filter(o=>win||o.r[4]<0).sort((x,y)=>x.r[key]-y.r[key]).slice(0,8),low=all.filter(o=>o.r[1]<100).sort((x,y)=>y.r[key]-x.r[key]);
+  const g=(title,rows)=>add(el('div','relations'),el('h3','',title),...rows.map(o=>relation(o.c,o.r,win)),rows.length?null:el('p','muted',none));
+  root.replaceChildren(el('p','muted',scoreNote),
+    add(el('div','sorts'),btn(t('이 증강으로 오른 폭','このオーグメントによる上昇幅'),()=>{detailSort='score';relationGroups(a,root);root.querySelector('button').focus({preventScroll:true})},!win),btn(t('승률 높은 순','勝率が高い順'),()=>{detailSort='win';relationGroups(a,root);root.querySelectorAll('button')[1].focus({preventScroll:true})},win)),
+    g(t('잘 맞는 챔피언','相性の良いチャンピオン'),top),g(t('안 맞는 챔피언','相性の悪いチャンピオン'),bottom));
+  if(win&&low.length)root.append(g(t('100판 미만 · 참고','100試合未満 · 参考'),low));
+}
+function champFace(c){const b=btn('',()=>chooseChamp(c));b.className='champ-choice';return add(b,icon(c,true),el('span','',c.n))}
+function renderAugDetail(){
+  const p=$('aug-detail'),a=byA.get(selected);p.hidden=!a;$('aug-main').hidden=!!a;
+  if(!a){p.replaceChildren();return}
+  const all=(byAug.get(String(a.i))||[]).filter(o=>eligible(o.r));
+  const group=(title,rows)=>add(el('section','relations'),el('h3','',title),add(el('div','match-grid'),...rows.map(o=>champFace(o.c))),rows.length?null:el('p','muted',none));
+  const main=card(a,null,{atlasDetail:true,extra:root=>{const box=el('div','scores');root.append(box);relationGroups(a,box)}});
+  p.replaceChildren(add(el('div','aug-detail-head'),el('h2','sr',a.n),btn(t('← 증강 목록','← 一覧に戻る'),()=>go('aug',null))),
+    add(el('div','aug-main-card'),main),
+    group(t('잘 맞는 챔피언','相性の良いチャンピオン'),all.filter(o=>o.r[4]>0).sort((x,y)=>y.r[4]-x.r[4]).slice(0,5)),
+    group(t('안 맞는 챔피언','相性の悪いチャンピオン'),all.filter(o=>o.r[4]<0).sort((x,y)=>x.r[4]-y.r[4]).slice(0,3)));
+}
 const favKey='aram-mayhem-fav',favName=t('내 챔피언','マイチャンピオン');let favs=['Pyke','Yuumi','Lux'];
-try{const v=JSON.parse(localStorage.getItem(favKey));if(Array.isArray(v))favs=v.filter((id,i)=>v.indexOf(id)===i&&C.some(c=>c.id===id))}catch{} // 저장이 막혔거나 깨졌으면 기본값
-function renderShortcuts(){$('shortcuts').replaceChildren(...(favs.length?[el('span','muted','★ '+favName)]:[]),...favs.map(id=>{const c=C.find(c=>c.id===id);return btn(c.n,()=>chooseChamp(c))}))}
-function favBtn(c){const label=()=>(favs.includes(c.id)?'★ ':'☆ ')+favName,b=btn(label(),()=>{favs=favs.includes(c.id)?favs.filter(x=>x!==c.id):[...favs,c.id];try{localStorage.setItem(favKey,JSON.stringify(favs))}catch{}b.textContent=label();b.setAttribute('aria-pressed',String(favs.includes(c.id)));renderShortcuts();renderChampPicker()},favs.includes(c.id));return b}
-function renderChampPicker(){const q=norm($('champ-search').value),role=$('champ-role').value;const l=C.filter(c=>(!role||(c.tg||[]).includes(role))&&searchC.get(c).some(x=>x.includes(q))).sort((a,b)=>{const aa=favs.indexOf(a.id),bb=favs.indexOf(b.id),z=favs.length;return (aa<0?z:aa)-(bb<0?z:bb)||collator.compare(a.n,b.n)});$('champ-count').textContent=t('챔피언 ','チャンピオン ')+num(l.length)+t('명 / ','体 / ')+C.length+t('명','体');const frag=document.createDocumentFragment();for(const c of l){const b=btn('',()=>chooseChamp(c),screen==='champ'&&String(c.k)===selected);b.className='champ-choice';add(b,icon(c,true),el('span','',c.n));frag.append(b)}if(!l.length)frag.append(el('p','empty',noHit));$('champ-picker').replaceChildren(frag)}
-function augRec(r,a=byA.get(String(r[0]))){if(!a)return null;const b=btn('',()=>chooseAug(a));b.append(namecell(a,false,false));const row=add(el('div','rec-row'),b,r?rowStats(r,false):el('span','sample',noStats));const d=add(el('details'),el('summary','',t('효과 전문 보기','効果の全文を見る')),effect(a.t));return add(el('div','aug-rec'),row,d)}
-function columns(rows,reverse,max){const grid=el('div','columns');for(let g=0;g<3;g++){const col=add(el('section','column'),add(el('div','coltitle'),badge(g)));const list=rows.filter(r=>r[1]>=100&&(reverse?r[4]<0:r[4]>0)&&byA.get(String(r[0]))?.r===g).sort((a,b)=>reverse?a[4]-b[4]:b[4]-a[4]).slice(0,max);for(const r of list){const item=augRec(r);if(item)col.append(item)}if(!list.length)col.append(el('p','muted',none));grid.append(col)}return grid}
+try{const v=JSON.parse(localStorage.getItem(favKey));if(Array.isArray(v))favs=v.filter((id,i)=>v.indexOf(id)===i&&C.some(c=>c.id===id))}catch{}
+function renderShortcuts(){
+  const p=$('shortcuts'),list=favs.map(id=>C.find(c=>c.id===id)).filter(Boolean);
+  p.replaceChildren(el('h3','','★ '+favName),add(el('div','favorites'),...list.map(champFace)));
+  p.hidden=!list.length;
+}
+function favBtn(c){const label=()=>(favs.includes(c.id)?'★ ':'☆ ')+favName,b=btn(label(),()=>{favs=favs.includes(c.id)?favs.filter(x=>x!==c.id):[...favs,c.id];try{localStorage.setItem(favKey,JSON.stringify(favs))}catch{}b.textContent=label();b.setAttribute('aria-pressed',String(favs.includes(c.id)));renderShortcuts()},favs.includes(c.id));return b}
+function renderChampPicker(){
+  const q=norm($('champ-search').value),role=$('champ-role').value;
+  const l=C.filter(c=>(!role||(c.tg||[]).includes(role))&&searchC.get(c).some(x=>x.includes(q))).sort((a,b)=>collator.compare(a.n,b.n));
+  $('champ-count').textContent=t('챔피언 ','チャンピオン ')+num(l.length)+t('명 / ','体 / ')+C.length+t('명','体');
+  $('champ-picker').replaceChildren(...l.map(champFace));
+  if(!l.length)$('champ-picker').append(el('p','empty',noHit));
+}
 const cols=[['n',t('증강','オーグメント')],['score',up],['w',t('고른 승률','選択時の勝率')],['without',t('안 고른 승률','非選択時の勝率')],['g',t('판수','試合数')]];const idx={score:4,w:2,without:3,g:1};
 function renderFullTable(root,rows){const indexed=new Map(rows.map(r=>[String(r[0]),r]));const records=A.map(a=>({a,r:indexed.get(String(a.i))}));const list=records.sort((x,y)=>{const xl=!x.r||x.r[1]<100,yl=!y.r||y.r[1]<100;if(xl!==yl)return xl?1:-1;if(!x.r!==!y.r)return x.r?-1:1;if(tableSort==='n')return tableDir*collator.compare(x.a.n,y.a.n);if(!x.r||!y.r)return collator.compare(x.a.n,y.a.n);return tableDir*(x.r[idx[tableSort]]-y.r[idx[tableSort]])||collator.compare(x.a.n,y.a.n)});const h=el('div','table-header');for(const [k,label] of cols)h.append(btn(label+(tableSort===k?(tableDir===1?' ↑':' ↓'):''),()=>{tableDir=tableSort===k?-tableDir:k==='n'?1:-1;tableSort=k;renderFullTable(root,rows)},tableSort===k));const frag=document.createDocumentFragment();frag.append(h);for(const {a,r} of list){const row=el('div','table-row'+(!r||r[1]<100?' low':''));const b=btn('',()=>chooseAug(a));b.className='namecell';b.append(icon(a,false),add(el('div'),el('div','name',a.n),badge(a.r)));if(!r)b.append(el('span','sample',noStats));else if(r[1]<100)b.append(el('span','sample',fewGames));const cell=(label,value)=>add(el('div'),el('span','cell-caption',label),el('span','',value));add(row,b,add(el('div'),el('span','cell-caption',up),metric(r?.[4],false)),cell(cols[2][1],pct(r?.[2])),cell(cols[3][1],pct(r?.[3])),cell(cols[4][1],r?games(r[1]):'—'));frag.append(row)}root.replaceChildren(frag)}
-const searchN=new Map(A.map(a=>[a,[norm(a.n),norm(initial(a.n))]]));let cmp=[],cmpFor=null;
-function compareBox(c,rows){if(cmpFor!==c){cmpFor=c;cmp=[]}
-const stat=new Map(rows.map(r=>[String(r[0]),r])),input=el('input'),hits=el('div','shortcut-row'),out=el('div');input.type='search';input.placeholder=t('뜬 증강 이름 · 초성','出ているオーグメント名');input.setAttribute('aria-label',input.placeholder);out.setAttribute('aria-live','polite');
-const find=()=>{const q=norm(input.value),at=a=>Math.min(...searchN.get(a).map(x=>x.indexOf(q)).filter(i=>i>=0));return q?A.filter(a=>!cmp.includes(a)&&at(a)<Infinity).sort((a,b)=>at(a)-at(b)||collator.compare(a.n,b.n)).slice(0,8):[]};
-const put=a=>{cmp.push(a);input.value='';draw();input.focus()},suggest=()=>{const l=find();hits.replaceChildren(...l.map(a=>{const b=btn(a.n+' ',()=>put(a));b.append(badge(a.r));return b}));if(!l.length&&norm(input.value))hits.append(el('span','muted',noHit))};
-const draw=()=>{suggest();const score=a=>{const r=stat.get(String(a.i));return r&&r[1]>=100?r[4]:-Infinity},l=[...cmp].sort((a,b)=>score(b)===score(a)?0:score(b)-score(a));out.replaceChildren(...l.map((a,i)=>{const r=stat.get(String(a.i)),ok=score(a)>-Infinity,body=augRec(r,a);if(r&&!ok)body.append(el('span','sample',fewGames));const x=btn('×',()=>{cmp=cmp.filter(y=>y!==a);draw();input.focus()});x.setAttribute('aria-label',a.n+t(' 빼기','を外す'));return add(el('div','cmp-row'+(ok?'':' low')),el('strong','',ok?i+1+t('위','位'):'—'),body,x)}));if(cmp.length)out.append(add(el('div','shortcut-row'),btn(t('모두 지우기','すべて消す'),()=>{cmp=[];draw();input.focus()})))};
-const form=add(el('form'),input,hits);form.addEventListener('submit',e=>{e.preventDefault();const a=find()[0];if(a)put(a)});input.addEventListener('input',suggest);draw();
-return add(el('div','group cmp'),el('h3','',t('뜬 증강 비교','出たオーグメントを比べる')),el('p','muted',t('지금 뜬 증강을 넣으면 이 챔피언에게 좋은 순서로 보여줘요. 차이가 1%p 안쪽이면 비슷하니 쓰기 쉬운 쪽을 고르세요.','いま出ているオーグメントを入れると、このチャンピオンに合う順に並びます。差が1%pt以内ならほぼ同じなので、使いやすいほうを選びましょう。')),form,out)}
-function renderChampDetail(){const p=$('champ-detail'),c=byC.get(selected);p.hidden=!c;if(!c){p.replaceChildren();return}const rows=(S[String(c.k)]||[]).filter(r=>byA.has(String(r[0])));const summary=add(el('div','champ-summary'),icon(c,true),add(el('div'),el('h2','',c.n),el('span','muted',(c.tg||[]).map(x=>roles[x]||x).join(' · '))),favBtn(c),add(el('div','overall'),el('span','muted',t('전체 승률 · ','全体の勝率 · ')+games(c.g)),metric(c.w,true)));const all=el('div','allbox'),table=el('div');const more=t('전체 보기','すべて表示'),toggle=btn(more,()=>{table.hidden=!table.hidden;toggle.textContent=table.hidden?more:t('전체 접기','閉じる');toggle.setAttribute('aria-expanded',String(!table.hidden));if(!table.hidden)renderFullTable(table,rows)});toggle.setAttribute('aria-expanded','false');table.hidden=true;add(all,add(el('div','statsline'),el('h3','',t('모든 증강','すべてのオーグメント')),toggle),table);p.replaceChildren(summary,compareBox(c,rows),add(el('div','group'),el('h3','',t('추천 증강','おすすめのオーグメント')),el('p','muted',scoreNote),columns(rows,false,8)),add(el('div','group'),el('h3','',t('피할 증강','避けたいオーグメント')),columns(rows,true,4)),all)}
+
+const searchN=new Map(A.map(a=>[a,[norm(a.n),norm(initial(a.n))]]));
+function compareBox(c,rows){
+  if(cmpFor!==c){cmpFor=c;cmp=[]}
+  const stat=new Map(rows.map(r=>[String(r[0]),r])),input=el('input'),hits=el('div','shortcut-row'),out=el('div');
+  input.type='search';input.placeholder=t('뜬 증강 이름 · 초성','出ているオーグメント名');input.setAttribute('aria-label',input.placeholder);out.setAttribute('aria-live','polite');
+  const find=()=>{const q=norm(input.value),at=a=>Math.min(...searchN.get(a).map(x=>x.indexOf(q)).filter(i=>i>=0));return q?A.filter(a=>!cmp.includes(a)&&at(a)<Infinity).sort((a,b)=>at(a)-at(b)||collator.compare(a.n,b.n)).slice(0,8):[]};
+  const put=a=>{cmp.push(a);input.value='';draw();input.focus()};
+  const suggest=()=>{const l=find();hits.replaceChildren(...l.map(a=>{const b=btn(a.n+' ',()=>put(a));b.append(badge(a.r));return b}));if(!l.length&&norm(input.value))hits.append(el('span','muted',noHit))};
+  const draw=()=>{
+    suggest();
+    const score=a=>{const r=stat.get(String(a.i));return eligible(r)?r[4]:-Infinity};
+    const l=[...cmp].sort((a,b)=>score(b)===score(a)?0:score(b)-score(a));
+    out.replaceChildren();
+    if(!l.length)return;
+    const list=l.map((a,i)=>({a,r:stat.get(String(a.i)),opts:{rank:score(a)>-Infinity?i+1:null,remove:()=>{cmp=cmp.filter(y=>y!==a);draw();input.focus()}}}));
+    out.append(add(el('div','section-row'),btn(t('모두 지우기','すべて消す'),()=>{cmp=[];draw();input.focus()})),cardGrid(list));
+  };
+  const form=add(el('form'),input,hits);form.addEventListener('submit',e=>{e.preventDefault();const a=find()[0];if(a)put(a)});
+  input.addEventListener('input',suggest);draw();
+  return add(el('section','compare'),el('h3','',t('뜬 증강 비교','出たオーグメントを比べる')),el('p','muted',t('게임에 뜬 증강을 넣으면 이 챔피언에게 좋은 순서로 보여줘요. 비슷하면 쓰기 쉬운 쪽을 고르세요.','いま出ているオーグメントを入れると、このチャンピオンに合う順に並びます。差が小さい場合は使いやすいほうを選びましょう。')),form,out);
+}
+function fold(title,build){
+  const d=add(el('details','fold'),el('summary','',title)),body=el('div');
+  d.append(body);d.addEventListener('toggle',()=>{if(d.open&&!body.firstChild)build(body)});return d;
+}
+function renderChampContent(c,rows,root,selectors){
+  for(let i=0;i<4;i++)selectors.children[i].setAttribute('aria-pressed',String(champChoice===i));
+  root.replaceChildren();
+  if(champChoice===3){root.append(compareBox(c,rows));return}
+  const g=champChoice,filtered=rows.filter(r=>eligible(r)&&byA.get(String(r[0]))?.r===g);
+  const best=filtered.filter(r=>r[4]>0).sort((a,b)=>b[4]-a[4]);
+  const bad=filtered.filter(r=>r[4]<=-1).sort((a,b)=>a[4]-b[4]).slice(0,3);
+  const picks=el('div','pick-list');
+  const draw=()=>picks.replaceChildren(cardGrid(best.slice(0,expandedRecommendations?8:3).map(r=>({r})),false,{sameGrade:true}));
+  draw();
+  const header=add(el('div','section-row'),el('h3','',grades[g]+' · '+t('추천 증강','おすすめのオーグメント')));
+  if(best.length>3){
+    const more=btn(expandedRecommendations?t('접기','閉じる'):t('더 보기','もっと見る'),()=>{expandedRecommendations=!expandedRecommendations;draw();more.textContent=expandedRecommendations?t('접기','閉じる'):t('더 보기','もっと見る');more.setAttribute('aria-expanded',String(expandedRecommendations))});
+    more.setAttribute('aria-expanded',String(expandedRecommendations));header.append(more);
+  }
+  root.append(header,picks,fold(t('피하면 좋은 증강','避けたいオーグメント'),body=>body.append(cardGrid(bad.map(r=>({r})),true,{sameGrade:true}))),
+    fold(t('숫자로 전부 보기','数字ですべて見る'),body=>{
+      const table=el('div','allbox');add(body,add(el('div','statsline'),el('strong','',t('전체 승률','全体の勝率')),el('span','',games(c.g))),metric(c.w,true),el('p','muted',scoreNote),table);
+      renderFullTable(table,rows);
+    }));
+}
+function renderChampDetail(){
+  const p=$('champ-detail'),c=byC.get(selected);p.hidden=!c;$('champ-main').hidden=!!c;
+  if(!c){p.replaceChildren();return}
+  const rows=(S[String(c.k)]||[]).filter(r=>byA.has(String(r[0])));
+  const art=el('img','hero-art');art.alt='';art.decoding='async';art.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/'+encodeURIComponent(c.id)+'_0.jpg';art.addEventListener('error',()=>art.remove(),{once:true});
+  const content=add(el('div','hero-content'),el('h2','',c.n),el('div','hero-roles',(c.tg||[]).map(x=>roles[x]||x).join(' · ')),add(el('div','hero-actions'),favBtn(c),btn(t('다른 챔피언','ほかのチャンピオン'),()=>go('champ',null))));
+  const hero=add(el('div','hero'),art,content),selectors=el('div','choice-tabs'),root=el('div','champ-content');
+  [...grades,t('뜬 증강 비교','出た3つを比べる')].forEach((label,i)=>selectors.append(btn(label,()=>{champChoice=i;expandedRecommendations=false;renderChampContent(c,rows,root,selectors)},champChoice===i)));
+  p.replaceChildren(hero,selectors,root);renderChampContent(c,rows,root,selectors);
+}
 const L=x=>x[ja?1:0];
 function renderStart(){const p=$('start-screen'),B=D.B;if(p.firstChild||!B)return;
 const sec=(title,...kids)=>add(el('section'),el('h2','',title),...kids),list=(tag,rows)=>add(el(tag),...rows.map(x=>el('li','',L(x))));
-const aug=i=>{const a=byA.get(String(i)),name=el('div','name',a.n);name.append(badge(a.r));return add(el('div','start-aug'),add(el('div','namecell'),icon(a,false),add(el('div'),name,el('div','muted',L(B.why[i])))),add(el('details'),el('summary','',t('효과 전문 보기','効果の全文を見る')),effect(a.t)))};
-const champ=x=>{const c=C.find(c=>c.id===x.id);return add(el('details','panel start-champ'),add(el('summary'),add(el('div','detail-title'),icon(c,true),add(el('div'),el('h3','',c.n),el('span','muted',(c.tg||[]).map(k=>roles[k]||k).join(' · ')))),el('div','',L([x.ko,x.ja])),el('span','muted hint',t('추천 증강 6개','おすすめのオーグメント6種'))),add(el('div','aug-list'),...x.a.map(aug)),btn(t('이 챔피언의 증강 더 보기','ほかのオーグメントも見る'),()=>chooseChamp(c)))};
+const champ=x=>{const c=C.find(c=>c.id===x.id),stats=new Map((S[String(c.k)]||[]).map(r=>[r[0],r]));return add(el('details','panel start-champ'),add(el('summary'),add(el('div','detail-title'),icon(c,true),add(el('div'),el('h3','',c.n),el('span','muted',(c.tg||[]).map(k=>roles[k]||k).join(' · ')))),el('div','',L([x.ko,x.ja])),el('span','muted hint',t('추천 증강 6개','おすすめのオーグメント6種'))),cardGrid(x.a.map(i=>({a:byA.get(String(i)),r:stats.get(i),opts:{why:L(B.why[i])}})),true),btn(t('이 챔피언의 증강 더 보기','ほかのオーグメントも見る'),()=>chooseChamp(c)))};
 add(p,sec(t('증바람이 뭐예요?','メイヘムってどんなゲーム？'),list('ul',B.intro)),sec(t('처음 할 일','はじめる前に'),list('ol',B.before)),
 sec(t('게임 중에는 이것만','試合中はこれだけ'),add(el('div','cards'),...B.play.map(x=>add(el('div','panel play'),el('h3','',L(x)),el('p','',L(x.slice(2))))))),
 sec(t('증강 고르기','オーグメントの選び方'),list('ul',B.pick)),
 sec(t('나오면 고르기 좋은 챔피언','出たら選びたいチャンピオン'),el('p','muted',t('다루기 쉽고 승률도 나쁘지 않은 6명입니다. 누르면 추천 증강이 펼쳐져요. 증강은 등급마다 2개씩, 그 챔피언이 골랐을 때 승률이 더 높았던 것만 넣었어요. 6명이 안 나오면 위의 ‘챔피언’ 탭에서 찾아보세요.','扱いやすく、勝率も悪くない6体です。押すとおすすめのオーグメントが開きます。オーグメントはティアごとに2つ、そのチャンピオンが選んだときに勝率が高かったものだけを載せています。6体が出なかったら、上の「チャンピオン」から探せます。')),add(el('div','cards'),...B.champs.map(champ))),
 sec(t('자주 나오는 말','よく出てくる言葉'),add(el('dl','words'),...B.words.map(w=>add(el('div'),el('dt','',L(w)),el('dd','',L(w.slice(2))))))))}
-function route(){const m=location.hash.match(/^#(start(?!=)|aug|champ)(?:=(\d+))?$/);screen=m?m[1]:'aug';selected=m&&m[2]?(screen==='aug'?byA:byC).has(m[2])?m[2]:null:null;if(screen==='aug')lastAug=selected;else if(screen==='champ')lastChamp=selected;$('tab-start').setAttribute('aria-pressed',String(screen==='start'));$('start-screen').hidden=screen!=='start';$('tab-aug').setAttribute('aria-pressed',String(screen==='aug'));$('tab-champ').setAttribute('aria-pressed',String(screen==='champ'));$('aug-screen').hidden=screen!=='aug';$('champ-screen').hidden=screen!=='champ';if(screen==='start')renderStart();else if(screen==='aug'){renderAugList();renderAugDetail()}else{renderChampPicker();renderChampDetail()}if(routeFocus){routeFocus=false;const target=selected?(screen==='aug'?$('aug-detail'):$('champ-detail')):$('tab-'+screen);const heading=selected?target.querySelector('h2'):target;if(heading){if(selected)heading.tabIndex=-1;heading.focus({preventScroll:true});if(selected&&screen==='champ')target.scrollIntoView({block:'start'});else if(screen==='aug')window.scrollTo(0,selected&&narrow.matches?0:listY);else window.scrollTo(0,0)}}}
+
+function route(){
+  const m=location.hash.match(/^#(start(?!=)|aug|champ)(?:=(\d+))?$/);
+  const prior=currentRoute,priorSelected=selected;
+  screen=m?m[1]:'champ';
+  selected=m&&m[2]&&screen!=='start'&&(screen==='aug'?byA:byC).has(m[2])?m[2]:null;
+  currentRoute='#'+screen+(selected?'='+selected:'');
+  if(screen==='aug')lastAug=selected;else if(screen==='champ'){lastChamp=selected;if(priorSelected!==selected)expandedRecommendations=false}
+  for(const s of ['start','aug','champ']){
+    $('tab-'+s).setAttribute('aria-pressed',String(screen===s));
+    $(s+'-screen').hidden=screen!==s;
+  }
+  if(screen==='start')renderStart();
+  else if(screen==='aug'){
+    renderAugDetail();if(!selected)renderAugList();
+  }else{
+    renderChampDetail();if(!selected){renderShortcuts();renderChampPicker()}
+  }
+  if(routeFocus||prior){
+    routeFocus=false;
+    const heading=selected?$(screen+'-detail').querySelector('h2'):screen==='champ'?$('champ-main').querySelector('h2'):$('tab-'+screen);
+    if(heading){if(heading.tagName==='H2')heading.tabIndex=-1;heading.focus({preventScroll:true})}
+    window.scrollTo(0,selected?0:positions.get(currentRoute)||0);
+  }
+}
 $('patch').append(el('strong','',t('패치 ','パッチ ')+(D.patch||'—')),document.createTextNode(' · '+(D.date||'—')));
 $('lang').textContent=t('日本語','한국어');$('lang').lang=t('ja','ko');$('lang').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('lang',t('ja','ko'));location.href=u});
 $('tab-start').addEventListener('click',()=>go('start',null));$('tab-aug').addEventListener('click',()=>go('aug',lastAug));$('tab-champ').addEventListener('click',()=>go('champ',lastChamp));
 $('aug-search').addEventListener('input',renderAugList);$('aug-sort').addEventListener('change',renderAugList);$('champ-search').addEventListener('input',renderChampPicker);$('champ-role').addEventListener('change',renderChampPicker);
 for(const [k,v] of Object.entries(roles)){const o=el('option','',v);o.value=k;$('champ-role').append(o)}
-renderShortcuts();
-renderGrades();window.addEventListener('hashchange',route);route();
+renderGrades();
+window.addEventListener('hashchange',()=>{if(!routeFocus&&currentRoute)positions.set(currentRoute,scrollY);route()});
+route();
+
 </script></body></html>
