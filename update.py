@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 OLD, NEW, BAK = (HERE.parent / n for n in ('.data', '.data-new', '.data-old'))
 OUTS = [HERE / n for n in ('data.json', 'index.html', '증바람.html')]
 CD, DD, MM = 'https://raw.communitydragon.org/latest', 'https://ddragon.leagueoflegends.com', 'https://mayhemmeta.com'
+OP = 'https://op.gg/lol/modes'
 STR = 'data/menu/en_us/lol.stringtable.json'
 
 
@@ -25,31 +26,29 @@ def read(d, name):
     return j.get('entries', j) if isinstance(j, dict) else j
 
 
-def spell_order(o):
-    """게임이 칼바람(MapId 12)에서 추천하는 스킬 올리는 순서. 자료에 항목이 없으면 ''"""
-    if isinstance(o, dict):
-        for x in o.get('RecSpellRankUpInfos') or []:
-            p = x.get('mDefaultPriority', [3, 0, 1, 2])   # 순서가 생략된 챔피언은 기본값 R>Q>W>E 로 본다(RQWE 라고 적힌 챔피언이 하나도 없음)
-            if x.get('MapId') == 12 and sorted(p) == [0, 1, 2, 3]:
-                return ''.join('QWER'[n] for n in p)
-        o = list(o.values())
-    return next(filter(None, map(spell_order, o)), '') if isinstance(o, list) else ''
-
-
-def order_of(i):
-    """한 명이 안 받아져도 전체 갱신은 막지 않는다. 화면에서 그 챔피언의 순서 줄만 빠진다."""
-    try:
-        get((f'{CD}/game/data/characters/{i}/{i}.bin.json', f'bin/{i}.json'))
-        return spell_order(read(NEW, f'bin/{i}.json'))
-    except (SystemExit, ValueError, TypeError) as e:
-        print(f'스킬 순서 못 읽음: {i} ({e})')
-        return ''
+def spell_order(i):
+    """실제 게임에서 스킬을 올린 순서별 판수(증바람 + 칼바람). 표본이 30판도 안 되거나 못 받으면 지난번 값을 그대로 쓴다."""
+    n = {}
+    for mode in ('aram-mayhem', 'aram'):
+        try:
+            get((f'{OP}/{mode}/{i}/skills', f'op/{mode}-{i}.html'))
+        except SystemExit as e:
+            print(f'스킬 순서 못 받음: {i} ({e})')
+            continue
+        s = (NEW / f'op/{mode}-{i}.html').read_text(encoding='utf-8').replace('\\"', '"').partition('"skill_masteries":')[2]
+        for ids, play in re.findall(r'"ids":\[([QWER",]+)\],"play":(\d+)', s):
+            k = 'R' + re.sub('[^QWE]', '', ids) if i != 'udyr' else re.sub('[^QWER]', '', ids)   # 우디르만 R 도 보통 스킬처럼 고른다
+            n[k] = n.get(k, 0) + int(play)
+    if sum(n.values()) >= 30:
+        return n
+    print(f'스킬 순서 표본 부족, 지난번 값 유지: {i} {n}')
+    return read(OLD, 'spell_order.json').get(i, {}) if (OLD / 'spell_order.json').exists() else {}
 
 
 def download():
     shutil.rmtree(NEW, ignore_errors=True)
     (NEW / 'champ').mkdir(parents=True)
-    (NEW / 'bin').mkdir()
+    (NEW / 'op').mkdir()
     get((f'{DD}/api/versions.json', 'versions.json'))
     v = read(NEW, 'versions.json')[0]
     with ThreadPoolExecutor(5) as ex:
@@ -61,8 +60,8 @@ def download():
             raise SystemExit(f'게임 자료끼리 패치가 다름: {v} / {cd}. 하루쯤 뒤에 다시 하세요.')
         ids = [c.lower() for c in read(NEW, 'champ_ko.json')['data']]
         list(ex.map(get, [(f'{MM}/champions/{i}', f'champ/{i}.html') for i in ids]))
-        (NEW / 'spell_order.json').write_text(json.dumps(dict(zip(ids, ex.map(order_of, ids)))), encoding='utf-8')
-    shutil.rmtree(NEW / 'bin')
+        (NEW / 'spell_order.json').write_text(json.dumps(dict(zip(ids, ex.map(spell_order, ids)))), encoding='utf-8')
+    shutil.rmtree(NEW / 'op')
     print(f'받음: 패치 {v}, 챔피언 {len(ids)}명')
 
 
@@ -81,7 +80,7 @@ def facts(d):
     out.update({p: o for p, o in kiwi.items() if isinstance(o, dict) and o.get('__type') == 'ModesQuestData'})
     order = read(d, 'spell_order.json') if (d / 'spell_order.json').exists() else {}
     champs = [read(d, f'champ_{l}.json')['data'] for l in ('ko', 'ja')]
-    out.update({c['name'] + ' 스킬': [order.get(i.lower()), [[s['name'], s['description']] for x in champs for s in (x[i].get('passive') or {'name': '', 'description': ''}, *x[i].get('spells', []))]]
+    out.update({c['name'] + ' 스킬': [max(o := order.get(i.lower()) or {'': 0}, key=o.get), [[s['name'], s['description']] for x in champs for s in (x[i].get('passive') or {'name': '', 'description': ''}, *x[i].get('spells', []))]]
                 for i, c in champs[0].items()})
     return out
 

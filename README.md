@@ -11,6 +11,7 @@
 
 - 이름·효과 / 名前・効果: 게임 파일의 한국어·일본어 공식 문구 / ゲーム内の公式テキスト ([CommunityDragon](https://www.communitydragon.org/), Data Dragon)
 - 승률 / 勝率: [mayhemmeta.com](https://mayhemmeta.com/)
+- 스킬 올리는 순서 / スキルの順番: [OP.GG](https://op.gg/lol/modes/aram-mayhem) (증바람 + 칼바람 실제 게임 / メイヘム + ランダムミッドの実戦データ)
 
 ## 다시 만들기
 

@@ -244,6 +244,7 @@ def main():
     ddj = json.load(open(os.path.join(SRC, 'champ_ko.json'), encoding='utf8')); dd = {int(c['key']): c for c in ddj['data'].values()}
     key = {c['id'].lower(): k for k, c in dd.items()}
     order = load('spell_order.json'); clean = lambda s: re.sub(r'<[^>]+>|%i:\w+%', '', re.sub(r'(?i)\s*(<br\s*/?>\s*)+', '\n', s)).strip()
+    lv = lambda n: [[o, round(g * 100 / max(1, sum(n.values())))] for o, g in sorted(n.items(), key=lambda x: -x[1])[:2]] + [sum(n.values())] if n else None   # [1위 순서, %], [2위 순서, %], 판수
     skill = lambda c: [c['passive'], *c['spells']]   # P Q W E R
     major, minor = ddj['version'].split('.')[:2]; patch = f'{int(major) + 10}.{minor}'   # 16.24.1 -> 26.24
     assert set(re.findall(r'Patch (\d+\.\d+)', rd(os.path.join(SRC, 'mm_aug.html')))) == {patch}, f'승률 사이트의 패치가 게임({patch})과 다름'
@@ -251,7 +252,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(SRC, 'champ', '*.html'))):
         k = key[os.path.splitext(os.path.basename(f))[0]]; c = dd[k]
         h = re.search(r'\|([\d.]+)\|%\|(?:\([^|]*\)\|)?Win Rate\|([\d.]+)\|%\|(?:\([^|]*\)\|)?Pick Rate\|([\d,]+)\|Games', text(f))
-        C[k] = {'k': k, 'id': c['id'], 'n': c['name'], 'nj': dj[k]['name'], 'tg': c['tags'], 'lv': order[c['id'].lower()],
+        C[k] = {'k': k, 'id': c['id'], 'n': c['name'], 'nj': dj[k]['name'], 'tg': c['tags'], 'lv': lv(order[c['id'].lower()]),
                 'sp': [[clean(a['name']), clean(b['name']), a['image']['full'], clean(a['description']), clean(b['description'])] for a, b in zip(skill(c), skill(dj[k]))], 'w': N(h[1]), 'g': int(N(h[3]))}; L = {}
         for R in rows(rsc(f)):
             for x in R:

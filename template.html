@@ -277,7 +277,7 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
   </div>
   <section id="champ-detail" hidden></section>
 </section>
-<footer class="foot"><p data-ja="勝率の出典: mayhemmeta.com· 効果: ゲームデータ · 勝率は一緒に出た結果であり、オーグメント単体の効果ではありません">승률 출처: mayhemmeta.com · 효과: 게임 데이터 · 승률은 함께 나온 결과라 증강 효과만의 값은 아님</p><p data-ja="Riot Gamesの公式サイトではなく、Riot Gamesの承認を受けたものでもない個人制作のページです。League of LegendsはRiot Games, Inc.の商標です。">Riot Games의 공식 사이트가 아니며 승인·후원을 받지 않은 개인 제작 페이지입니다. League of Legends는 Riot Games, Inc.의 상표입니다.</p></footer></main>
+<footer class="foot"><p data-ja="勝率の出典: mayhemmeta.com · スキルの順番: OP.GG · 効果: ゲームデータ · 勝率は一緒に出た結果であり、オーグメント単体の効果ではありません">승률 출처: mayhemmeta.com · 스킬 순서: OP.GG · 효과: 게임 데이터 · 승률은 함께 나온 결과라 증강 효과만의 값은 아님</p><p data-ja="Riot Gamesの公式サイトではなく、Riot Gamesの承認を受けたものでもない個人制作のページです。League of LegendsはRiot Games, Inc.の商標です。">Riot Games의 공식 사이트가 아니며 승인·후원을 받지 않은 개인 제작 페이지입니다. League of Legends는 Riot Games, Inc.의 상표입니다.</p></footer></main>
 <script>const D=/*DATA*/{}/*END*/;</script>
 <script>
 'use strict';
@@ -477,6 +477,9 @@ function renderChampContent(c,rows,root,selectors){
       renderFullTable(table,rows);
     }));
 }
+const arrow=s=>[...s].join(' → ');
+function lvNote(v){const n=v[v.length-1],b=v[1];if(n<30)return t('이번 패치는 판수가 적어 지난 자료의 순서예요.','今のパッチは試合数が少ないため、以前のデータの順番です。');
+  return t(`증바람·칼바람 실제 게임 ${n}판 중 ${v[0][1]}%가 이 순서예요.`,`メイヘム・ランダムミッドの実際の${n}試合のうち${v[0][1]}%がこの順番です。`)+(b[1]>=20?t(` ${arrow(b[0])} 순서도 ${b[1]}%예요.`,`${arrow(b[0])} も${b[1]}%あります。`):'');}
 function skillPanel(c){
   const h=c.h,keys='PQWER',base='https://ddragon.leagueoflegends.com/cdn/'+D.dd+'/img/';
   const pic=i=>icon({n:keys[i],src:base+(i?'spell/':'passive/')+encodeURIComponent(c.sp[i][2])});
@@ -485,7 +488,7 @@ function skillPanel(c){
     fold(t('실전 요령·스킬 설명 보기','実戦のコツ・スキル説明を見る'),body=>{
       add(body,el('h4','',t('실전 요령','実戦のコツ')),add(el('ul'),...t(h.tko,h.tja).map(x=>el('li','',x))));
       add(body,el('h4','',t('조심할 점','気をつけること')),el('p','',t(h.xko,h.xja)));
-      if(c.lv)add(body,el('h4','',t('레벨이 오르면 먼저 올릴 스킬','レベルアップで優先するスキル')),el('p','',[...c.lv].join(' → ')));
+      if(c.lv)add(body,el('h4','',t('레벨이 오르면 먼저 올릴 스킬','レベルアップで優先するスキル')),el('p','',arrow(c.lv[0][0])),el('p','muted',lvNote(c.lv)));
       add(body,...c.sp.map((s,i)=>add(el('div','skill'),pic(i),add(el('div'),el('h4','',(i?keys[i]:t('패시브','固有スキル'))+' · '+L(s)),el('p','',L(s.slice(3)))))));
     }));
 }
