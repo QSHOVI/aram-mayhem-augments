@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import re
 
 root = Path(__file__).resolve().parent
 head, tail = '/*DATA*/', '/*END*/'
@@ -25,6 +26,17 @@ for x in start['champs']:
         if str(i) not in start['why'] or stats[i][1] < 500 or stats[i][4] < 1:
             raise ValueError(f"{c['n']} - {augs[i]['n']}: 이유 없음 또는 통계 미달 {stats[i]}")
 data['B'] = start
+
+# 챔피언별 스킬 쓰는 법: 새 챔피언이 나왔는데 글이 없으면 여기서 멈춘다
+how = json.loads((root / 'skills.json').read_text(encoding='utf-8'))
+if how.keys() != champs.keys():
+    raise ValueError(f'skills.json 과 챔피언 목록이 다름: {sorted(how.keys() ^ champs.keys())}')
+for i, h in how.items():
+    if not h['c'].split() or set(h['c'].split()) - set('QWERA') or not all(h[k].strip() for k in ('ko', 'ja', 'xko', 'xja')):
+        raise ValueError(f'skills.json {i}: 빈 글 또는 QWERA 가 아닌 글자')
+    if re.search('[가-힣]', h['ja'] + h['xja']) or re.search('[ぁ-んァ-ヶ]', h['ko'] + h['xko']):
+        raise ValueError(f'skills.json {i}: 한국어와 일본어가 섞임')
+    champs[i]['h'] = h
 raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 out = root / '증바람.html'
 out.write_text(before + head + raw.strip().replace('</', '<\\/') + tail + after, encoding='utf-8')

@@ -240,16 +240,19 @@ def main():
     for m in re.finditer(r'\[\[(\d+)\]\]\|[^|]+\|([SABCDF][+-]?)\|([\d.]+)\|%\|([\d.]+)%\|([\d,]+)\|', tab):
         A[int(m[1])].update(tier=m[2], w=N(m[3]), p=N(m[4]), g=int(N(m[5]))); got += 1
     # 3) 챔피언별. 파일 이름 = Data Dragon 챔피언 id 의 소문자
-    dj = {int(c['key']): c['name'] for c in json.load(open(os.path.join(SRC, 'champ_ja.json'), encoding='utf8'))['data'].values()}
+    dj = {int(c['key']): c for c in json.load(open(os.path.join(SRC, 'champ_ja.json'), encoding='utf8'))['data'].values()}
     ddj = json.load(open(os.path.join(SRC, 'champ_ko.json'), encoding='utf8')); dd = {int(c['key']): c for c in ddj['data'].values()}
     key = {c['id'].lower(): k for k, c in dd.items()}
+    order = load('spell_order.json'); clean = lambda s: re.sub(r'<[^>]+>|%i:\w+%', '', re.sub(r'(?i)\s*(<br\s*/?>\s*)+', '\n', s)).strip()
+    skill = lambda c: [c['passive'], *c['spells']]   # P Q W E R
     major, minor = ddj['version'].split('.')[:2]; patch = f'{int(major) + 10}.{minor}'   # 16.24.1 -> 26.24
     assert set(re.findall(r'Patch (\d+\.\d+)', rd(os.path.join(SRC, 'mm_aug.html')))) == {patch}, f'승률 사이트의 패치가 게임({patch})과 다름'
     C = {}; S = {}; unknown = set(); worst = 0
     for f in sorted(glob.glob(os.path.join(SRC, 'champ', '*.html'))):
         k = key[os.path.splitext(os.path.basename(f))[0]]; c = dd[k]
         h = re.search(r'\|([\d.]+)\|%\|(?:\([^|]*\)\|)?Win Rate\|([\d.]+)\|%\|(?:\([^|]*\)\|)?Pick Rate\|([\d,]+)\|Games', text(f))
-        C[k] = {'k': k, 'id': c['id'], 'n': c['name'], 'nj': dj[k], 'tg': c['tags'], 'w': N(h[1]), 'g': int(N(h[3]))}; L = {}
+        C[k] = {'k': k, 'id': c['id'], 'n': c['name'], 'nj': dj[k]['name'], 'tg': c['tags'], 'lv': order[c['id'].lower()],
+                'sp': [[clean(a['name']), clean(b['name']), a['image']['full'], clean(a['description']), clean(b['description'])] for a, b in zip(skill(c), skill(dj[k]))], 'w': N(h[1]), 'g': int(N(h[3]))}; L = {}
         for R in rows(rsc(f)):
             for x in R:
                 if not x['href'].startswith('/augments/') or not x['games'] or x.get('withheld'): continue
@@ -277,6 +280,9 @@ def main():
     assert all(len(re.sub(r'<[^>]+>', '', a[k])) >= 10 for a in A.values() for k in ('t', 'tj')), '빈 효과'
     assert all(a[k].count('<s ') == a[k].count('</s>') for a in A.values() for k in ('t', 'tj')), '태그 짝'
     assert len(C) == len(dd) >= 173 and all(len(L) > 30 for L in S.values()) and not unknown, (len(C), unknown)
+    assert all(len(c['sp']) == 5 and all(map(all, c['sp'])) for c in C.values()), '챔피언 스킬 5개가 아니거나 빈 칸'
+    P = [s for c in C.values() for s in c['sp']]
+    assert not re.search(r'[<>{}@�]|%\w*:', ' '.join(x for s in P for x in s)) and not re.search('[가-힣]', ''.join(s[1] + s[4] for s in P)), '스킬 설명에 덜 풀린 칸 또는 일본어에 한글'
     listed = {int(x) for x in re.findall(r'\[\[(\d+)\]\]', tab)}
     hidden = {int(x) for x in re.findall(r'\[\[(\d+)\]\]\|[^|]+(?:\|—){5}\|', tab)}   # 사이트가 승률을 숨긴 줄(값이 전부 —)
     lost = {i for i in listed if 'w' not in A.get(i, {})} - hidden

@@ -64,6 +64,19 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
 .hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:5px}
 .hero-actions button {background:#192b3add;border-color:#9bafc1}
 .hero-actions button[aria-pressed=true] {color:#f5d78b}
+.skills {padding:16px 20px;margin-bottom:14px;display:grid;gap:12px}
+.skills>p {font-size:18px}
+.skills h4 {margin:14px 0 2px;font-size:16px}
+.combo {display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:0;padding:0;list-style:none}
+.combo li {display:flex;align-items:center;position:relative}
+.combo li+li::before {content:"→" / "";padding:0 9px;color:var(--muted);font-size:20px}
+.combo .icon {width:56px;height:56px;flex-basis:56px}
+.combo b {position:absolute;right:0;bottom:0;padding:0 6px;background:#101b26;color:#fff;font-size:15px;line-height:1.5}
+.combo .hit {min-height:56px;font-weight:700}
+.skills .fold {margin-top:0}
+.skill {display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.skill h4 {margin:0}
+.skill p {white-space:pre-line;font-size:15px}
 .choice-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
 .choice-tabs button {text-wrap:balance;font-weight:700;min-height:49px;border-bottom-width:3px}
 .choice-tabs button:nth-child(1) {border-bottom-color:var(--silver)}
@@ -206,6 +219,9 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
   .hero::before {background:linear-gradient(0deg,#101b26f5 0%,#101b26c9 38%,#101b2630 80%,transparent)}
   .hero-content {padding:14px}
   .hero-actions button {padding:9px 10px}
+  .skills {padding:14px}
+  .combo .icon {width:50px;height:50px;flex-basis:50px}
+  .combo li+li::before {padding:0 5px;font-size:16px}
   .choice-tabs {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .choice-tabs button {min-height:48px;padding:8px}
   .champ-picker {grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
@@ -275,7 +291,7 @@ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=
 function add(p,...children){for(const c of children)if(c!==null&&c!==undefined)p.append(c);return p;}
 function btn(txt,fn,pressed){const b=el('button','',txt);b.type='button';if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));b.addEventListener('click',fn);return b}
 function badge(n){return el('span','badge rank'+n,grades[n]||'—')}
-function icon(item,isChamp){const x=el('span','icon',String(item.n||'?').slice(0,1));x.setAttribute('aria-hidden','true');const src=isChamp?'https://ddragon.leagueoflegends.com/cdn/'+D.dd+'/img/champion/'+encodeURIComponent(item.id)+'.png':item.ic?'https://raw.communitydragon.org/latest/game/'+item.ic:null;if(src){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';img.addEventListener('error',()=>img.remove(),{once:true});img.addEventListener('load',()=>x.replaceChildren(img),{once:true});img.src=src;x.append(img)}return x}
+function icon(item,isChamp){const x=el('span','icon',String(item.n||'?').slice(0,1));x.setAttribute('aria-hidden','true');const src=item.src||(isChamp?'https://ddragon.leagueoflegends.com/cdn/'+D.dd+'/img/champion/'+encodeURIComponent(item.id)+'.png':item.ic?'https://raw.communitydragon.org/latest/game/'+item.ic:null);if(src){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';img.addEventListener('error',()=>img.remove(),{once:true});img.addEventListener('load',()=>x.replaceChildren(img),{once:true});img.src=src;x.append(img)}return x}
 function namecell(item,isChamp,withBadge){return add(el('div','namecell'),icon(item,isChamp),add(el('div'),el('div','name',item.n),withBadge?badge(item.r):null))}
 function effect(txt){const root=el('div','effect'),stack=[root];const re=/<s (ap|ad|td|hp|sh|ms|cc|kw|gd|ru)>|<\/s>/g;let m,last=0;while((m=re.exec(String(txt||'')))){stack[stack.length-1].append(document.createTextNode(txt.slice(last,m.index)));if(m[1]){const node=el('span',m[1]);stack[stack.length-1].append(node);stack.push(node)}else if(stack.length>1)stack.pop();else root.append(document.createTextNode(m[0]));last=re.lastIndex}stack[stack.length-1].append(document.createTextNode(String(txt||'').slice(last)));return root}
 function bar(v,base,range){const b=el('span','bar');b.setAttribute('aria-hidden','true');const p=el('span');const d=v-base,w=Math.min(50,Math.abs(d)/range*50);p.style.width=w+'%';p.style.left=(d<0?50-w:50)+'%';p.style.background=d<0?'#eb6263':'#338ced';b.append(p);return b}
@@ -461,6 +477,17 @@ function renderChampContent(c,rows,root,selectors){
       renderFullTable(table,rows);
     }));
 }
+function skillPanel(c){
+  const h=c.h,keys='PQWER',base='https://ddragon.leagueoflegends.com/cdn/'+D.dd+'/img/';
+  const pic=i=>icon({n:keys[i],src:base+(i?'spell/':'passive/')+encodeURIComponent(c.sp[i][2])});
+  const step=k=>k==='A'?el('li','hit',t('기본 공격','通常攻撃')):add(el('li'),pic(keys.indexOf(k)),el('b','',k));
+  return add(el('section','panel skills'),el('h3','',t('스킬 쓰는 법','スキルの使い方')),add(el('ol','combo'),...h.c.split(' ').map(step)),el('p','',t(h.ko,h.ja)),
+    fold(t('스킬 자세히 보기','スキルを詳しく見る'),body=>{
+      add(body,el('h4','',t('조심할 점','気をつけること')),el('p','',t(h.xko,h.xja)));
+      if(c.lv)add(body,el('h4','',t('레벨이 오르면 먼저 올릴 스킬','レベルアップで優先するスキル')),el('p','',[...c.lv].join(' → ')));
+      add(body,...c.sp.map((s,i)=>add(el('div','skill'),pic(i),add(el('div'),el('h4','',(i?keys[i]:t('패시브','固有スキル'))+' · '+L(s)),el('p','',L(s.slice(3)))))));
+    }));
+}
 function renderChampDetail(){
   const p=$('champ-detail'),c=byC.get(selected);p.hidden=!c;$('champ-main').hidden=!!c;
   if(!c){p.replaceChildren();return}
@@ -469,7 +496,7 @@ function renderChampDetail(){
   const content=add(el('div','hero-content'),el('h2','',c.n),el('div','hero-roles',(c.tg||[]).map(x=>roles[x]||x).join(' · ')),add(el('div','hero-actions'),favBtn(c),btn(t('다른 챔피언','ほかのチャンピオン'),()=>go('champ',null))));
   const hero=add(el('div','hero'),art,content),selectors=el('div','choice-tabs'),root=el('div','champ-content');
   [...grades,t('뜬 증강 비교','出た3つを比べる')].forEach((label,i)=>selectors.append(btn(label,()=>{champChoice=i;expandedRecommendations=false;renderChampContent(c,rows,root,selectors)},champChoice===i)));
-  p.replaceChildren(hero,selectors,root);renderChampContent(c,rows,root,selectors);
+  p.replaceChildren(hero,skillPanel(c),selectors,root);renderChampContent(c,rows,root,selectors);
 }
 const L=x=>x[ja?1:0];
 function renderStart(){const p=$('start-screen'),B=D.B;if(p.firstChild||!B)return;
