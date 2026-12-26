@@ -34,7 +34,9 @@ if how.keys() != champs.keys():
 for i, h in how.items():
     if not h['c'].split() or set(h['c'].split()) - set('QWERA') or not all(h[k].strip() for k in ('ko', 'ja', 'xko', 'xja')):
         raise ValueError(f'skills.json {i}: 빈 글 또는 QWERA 가 아닌 글자')
-    if re.search('[가-힣]', h['ja'] + h['xja']) or re.search('[ぁ-んァ-ヶ]', h['ko'] + h['xko']):
+    if len(h['tko']) != len(h['tja']) or len(h['tko']) < 2 or not all(x.strip() for x in h['tko'] + h['tja']):
+        raise ValueError(f'skills.json {i}: 실전 요령은 한국어·일본어 같은 개수로 2개 이상')
+    if re.search('[가-힣]', ''.join([h['ja'], h['xja'], *h['tja']])) or re.search('[ぁ-んァ-ヶ]', ''.join([h['ko'], h['xko'], *h['tko']])):
         raise ValueError(f'skills.json {i}: 한국어와 일본어가 섞임')
     champs[i]['h'] = h
 raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
