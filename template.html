@@ -3,14 +3,18 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-ja="メイヘム · オーグメント図鑑">증바람 · 증강 도감</title>
 <meta property="og:type" content="website"><meta property="og:url" content="https://qshovi.github.io/aram-mayhem-augments/"><meta property="og:title" content="メイヘム オーグメント図鑑 · 증바람 증강 도감"><meta property="og:description" content="オーグメントの効果と、チャンピオン別のおすすめが分かります · 증강 효과와 챔피언별 추천을 한눈에"><meta property="og:image" content="https://qshovi.github.io/aram-mayhem-augments/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face {font-family:Warhaven;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2312-1@1.1/WarhavenR.woff2) format("woff2")}
+@font-face {font-family:Warhaven;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2312-1@1.1/WarhavenB.woff2) format("woff2")}
 
-/* 색·선·체스판은 github.com/QSHOVI 프로필 배너에서. 검정·흰색은 눈부시지 않게 한 단계씩 누름 */
-:root {color-scheme:dark;--bg:#161616;--surface:#1e1e1e;--panel:#282828;--line:#404040;--text:#d2d2d2;--muted:#a0a0a0;--ink:#161616;--pink:#f088b4;--good:#4a94c8;--bad:#d4675a;--silver:#b4bcc2;--gold:#d6b069;--prism:#c6a8d2;--silver-cap:#2a2c2e;--gold-cap:#312a1d;--prism-cap:#2d2631;--mono:ui-monospace,Consolas,"Malgun Gothic","Yu Gothic UI",monospace}
+/* Reggae One은 가운뎃점이 ▼라서 그 글자만 기본 글꼴로 */
+@font-face {font-family:Dot;src:local("Yu Gothic UI Bold"),local("Yu Gothic UI"),local("Hiragino Sans"),local("HiraginoSans-W6"),local("Noto Sans CJK JP"),local("Roboto");unicode-range:U+B7,U+30FB}
+/* 색·선은 github.com/QSHOVI 프로필 배너에서. 검정·흰색은 눈부시지 않게 한 단계씩 누름 */
+:root {color-scheme:dark;--bg:#161616;--surface:#1e1e1e;--panel:#282828;--line:#404040;--text:#d2d2d2;--muted:#a0a0a0;--ink:#161616;--pink:#f088b4;--good:#4a94c8;--bad:#d4675a;--silver:#b4bcc2;--gold:#d6b069;--prism:#c6a8d2;--silver-cap:#2a2c2e;--gold-cap:#312a1d;--prism-cap:#2d2631;--body:Warhaven,"Malgun Gothic",system-ui,sans-serif;--head:var(--body)}
+:lang(ja) {--body:"Shippori Antique","Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;--head:Dot,"Reggae One",var(--body)}
 * {box-sizing:border-box}
 html {scrollbar-gutter:stable}
-body {margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif;overflow-wrap:anywhere}
+body {margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);overflow-wrap:anywhere}
 :lang(ko) body {word-break:keep-all}
-:lang(ja) body {font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,system-ui,sans-serif}
 button,input,select {font:inherit;color:inherit;min-width:0;min-height:44px}
 button {cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px}
 button:hover {background:var(--surface);border-color:var(--muted)}
@@ -19,24 +23,26 @@ button[aria-pressed=true] {border-color:var(--pink);color:var(--pink);font-weigh
 input,select {background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 input::placeholder {color:var(--muted);opacity:1}
 h1,h2,h3,p {margin:0}
-.mast h1 {line-height:0}
+h1,h2,h3,h4,.tabs button,.choice-tabs button {font-family:var(--head)}
+:lang(ja) :is(h1,h2,h3,h4,.tabs button,.choice-tabs button) {font-weight:400}
 h2 {font-size:26px;line-height:1.35}
 h3 {font-size:19px;line-height:1.4}
 small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.55}
 .wrap {width:min(100%,1440px);margin:auto;padding:18px 32px}
 .mast {border-bottom:1px solid var(--line)}
-.mark {height:66px;width:auto;fill:none;stroke:var(--text);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-:lang(ko) .mark.ja,:lang(ja) .mark.ko {display:none}
-.board {height:104px;width:auto;grid-area:board;justify-self:end}
-.board .tile {fill:var(--pink);transform:translate(40px,160px);transition:transform .25s}
-.mast:has(#tab-aug[aria-pressed=true]) .tile {transform:translate(80px,80px)}
-.mast:has(#tab-start[aria-pressed=true]) .tile {transform:translate(160px,120px)}
+/* 칼바람: 기울인 제목 밑으로 칼날 한 번 */
+.mark {display:inline-block;position:relative;font-size:76px;line-height:1;padding:0 26px 15px 4px;transform:skewX(-8deg);transform-origin:0 100%;white-space:nowrap}
+.mark::after {content:"";position:absolute;inset:auto 0 0 0;height:15px;background:var(--pink);clip-path:polygon(0 62%,100% 0,14% 100%)}
+.picks {height:104px;width:auto;grid-area:board;justify-self:end;fill:none;stroke:var(--muted);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.picks path {transition:transform .2s,fill .2s,stroke .2s}
+.mast:has(#tab-champ[aria-pressed=true]) g:nth-child(1) path,.mast:has(#tab-aug[aria-pressed=true]) g:nth-child(2) path,.mast:has(#tab-start[aria-pressed=true]) g:nth-child(3) path {fill:var(--pink);stroke:var(--pink);transform:translateY(-14px)}
+.mast:has(#tab-champ[aria-pressed=true]) g:nth-child(1) path+path,.mast:has(#tab-aug[aria-pressed=true]) g:nth-child(2) path+path,.mast:has(#tab-start[aria-pressed=true]) g:nth-child(3) path+path {fill:none;stroke:var(--ink)}
 .mast .wrap {display:grid;grid-template:"brand board" auto "tabs tools" auto / 1fr auto;align-items:center;gap:14px 20px;padding-top:22px;padding-bottom:0}
 .brand {grid-area:brand;min-width:0}
 .tools {grid-area:tools;display:flex;align-items:center;justify-content:flex-end;gap:12px}
-.eyebrow {font:13px/1.5 var(--mono);color:var(--muted);letter-spacing:.06em;margin-top:12px}
+.eyebrow {font-size:14px;line-height:1.5;color:var(--muted);margin-top:12px}
 .patch,.lang {font-size:13px}
-.patch {color:var(--muted);font-family:var(--mono)}
+.patch {color:var(--muted)}
 .tabs {grid-area:tabs;display:flex;gap:4px}
 .tabs button {border:0;border-bottom:4px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:9px 24px;white-space:nowrap}
 .tabs button[aria-pressed=true] {border-bottom-color:var(--pink);color:var(--text)}
@@ -108,7 +114,7 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
 .card-head .badge {margin:0}
 .rating {display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;min-height:28px;font-weight:700;font-size:16px}
 .ticks {display:inline-flex;gap:4px}
-.ticks i {width:15px;height:15px;background:var(--line)}
+.ticks i {width:12px;height:17px;background:var(--line);clip-path:polygon(3px 0,9px 0,100% 3px,100% 14px,9px 100%,3px 100%,0 14px,0 3px)}
 .ticks i.on {background:var(--pink)}
 .rating.negative {color:var(--text)}
 .rating.insufficient {color:var(--text)}
@@ -224,10 +230,13 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
 @media(max-width:760px) {
   .wrap {padding:16px 12px}
   .mast .wrap {grid-template:"brand board" auto "tools tools" auto "tabs tabs" auto / 1fr auto;gap:6px 12px;padding-top:16px}
-  .mark {height:46px}
-  .board {height:54px}
+  .mark {font-size:52px;padding:0 14px 11px 2px}
+  .mark::after {height:11px}
+  :lang(ja) .mark {font-size:42px}
+  :lang(ja) .hero h2 {font-size:26px;padding-inline:10px}
+  .picks {height:60px}
   .tools {justify-content:space-between}
-  .eyebrow {font-size:12px;letter-spacing:0;margin-top:8px}
+  .eyebrow {font-size:13px;margin-top:8px}
   .tabs {gap:0}
   .tabs button {flex:1;padding:8px 6px;font-size:15px;line-height:1.25}
   .hero {min-height:235px}
@@ -260,11 +269,12 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
   .table-row .namecell {grid-column:1/-1}
   .cell-caption {display:block;color:var(--muted);font-size:13px}
 }
+@media(max-width:350px) {.picks {display:none}}
 @media(prefers-reduced-motion:reduce) {
   * {scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style></head>
-<body><header class="mast"><div class="wrap"><div class="brand"><h1><span class="sr" data-ja="メイヘム オーグメント図鑑">증바람 증강 도감</span><svg class="mark ko" viewBox="0 0 400 134" aria-hidden="true"><path d="M22 8H86M54 8Q49 34 16 46M54 8Q59 34 92 46M6 65H102M33 104a21 21 0 1 0 42 0a21 21 0 1 0-42 0M146 22V104H196V22M146 62H196M226 6V126M226 62H248M292 10H342V34H294V58H346M370 6V68M370 36H392M302 84H370V124H302Z"/></svg><svg class="mark ja" viewBox="0 0 458 134" aria-hidden="true"><path d="M82 12Q66 84 12 120M24 46Q58 62 88 98M204 10Q178 48 126 70M170 48V124M234 86L266 44Q273 36 280 44L332 102M402 12Q392 64 370 110L442 100M420 66Q438 90 450 122"/></svg></h1><div class="eyebrow" data-ja="オーグメント図鑑 · ランダムミッド: メイヘム">증강 도감 · 칼바람 나락 : 아수라장</div></div><svg class="board" viewBox="-1 -1 322 202" aria-hidden="true"><path fill="var(--panel)" d="M40 0h40v40h-40zM120 0h40v40h-40zM200 0h40v40h-40zM280 0h40v40h-40zM0 40h40v40h-40zM80 40h40v40h-40zM160 40h40v40h-40zM240 40h40v40h-40zM40 80h40v40h-40zM120 80h40v40h-40zM200 80h40v40h-40zM280 80h40v40h-40zM0 120h40v40h-40zM80 120h40v40h-40zM160 120h40v40h-40zM240 120h40v40h-40zM40 160h40v40h-40zM120 160h40v40h-40zM200 160h40v40h-40zM280 160h40v40h-40z"/><rect class="tile" width="40" height="40"/><path fill="none" stroke="var(--text)" stroke-width="2" d="M0 0H320V200H0Z"/></svg><div class="tools"><span class="patch" id="patch"></span><button type="button" id="lang" class="lang"></button></div><nav class="tabs" aria-label="화면 선택" data-ja-label="画面の切り替え"><button type="button" id="tab-champ" data-ja="チャンピオン">챔피언</button><button type="button" id="tab-aug" data-ja="オーグメント">증강</button><button type="button" id="tab-start" data-ja="はじめて">처음이에요</button></nav></div></header>
+<body><header class="mast"><div class="wrap"><div class="brand"><h1><span class="sr" data-ja="メイヘム オーグメント図鑑">증바람 증강 도감</span><span class="mark" aria-hidden="true" data-ja="メイヘム">증바람</span></h1><div class="eyebrow" data-ja="オーグメント図鑑 · ランダムミッド: メイヘム">증강 도감 · 칼바람 나락 : 아수라장</div></div><svg class="picks" viewBox="0 0 300 146" aria-hidden="true"><g transform="translate(52 85) rotate(-7)"><path d="M-29 -54H29L41 -42V42L29 54H-29L-41 42V-42Z"/><path d="M0 -34L15 -17L0 0L-15 -17ZM-20 17H20M-12 33H12"/></g><g transform="translate(150 78) rotate(0)"><path d="M-29 -54H29L41 -42V42L29 54H-29L-41 42V-42Z"/><path d="M0 -34L15 -17L0 0L-15 -17ZM-20 17H20M-12 33H12"/></g><g transform="translate(248 85) rotate(7)"><path d="M-29 -54H29L41 -42V42L29 54H-29L-41 42V-42Z"/><path d="M0 -34L15 -17L0 0L-15 -17ZM-20 17H20M-12 33H12"/></g></svg><div class="tools"><span class="patch" id="patch"></span><button type="button" id="lang" class="lang"></button></div><nav class="tabs" aria-label="화면 선택" data-ja-label="画面の切り替え"><button type="button" id="tab-champ" data-ja="チャンピオン">챔피언</button><button type="button" id="tab-aug" data-ja="オーグメント">증강</button><button type="button" id="tab-start" data-ja="はじめて">처음이에요</button></nav></div></header>
 <main class="wrap">
 <section id="start-screen" class="start" hidden></section>
 <section id="aug-screen" hidden>
@@ -292,12 +302,12 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
   </div>
   <section id="champ-detail" hidden></section>
 </section>
-<footer class="foot"><p><a href="aram-window.cmd" download data-ja="チャンピオンを選ぶとこのページが自動で開くWindows用プログラム（ダウンロード）">챔피언을 고르면 이 페이지가 저절로 뜨는 윈도우 프로그램 받기</a></p><p data-ja="勝率の出典: mayhemmeta.com · スキルの順番: OP.GG · 効果: ゲームデータ · 勝率は一緒に出た結果であり、オーグメント単体の効果ではありません">승률 출처: mayhemmeta.com · 스킬 순서: OP.GG · 효과: 게임 데이터 · 승률은 함께 나온 결과라 증강 효과만의 값은 아님</p><p data-ja="Riot Gamesの公式サイトではなく、Riot Gamesの承認を受けたものでもない個人制作のページです。League of LegendsはRiot Games, Inc.の商標です。">Riot Games의 공식 사이트가 아니며 승인·후원을 받지 않은 개인 제작 페이지입니다. League of Legends는 Riot Games, Inc.의 상표입니다.</p></footer></main>
+<footer class="foot"><p><a href="aram-window.cmd" download data-ja="チャンピオンを選ぶとこのページが自動で開くWindows用プログラム（ダウンロード）">챔피언을 고르면 이 페이지가 저절로 뜨는 윈도우 프로그램 받기</a></p><p data-ja="勝率の出典: mayhemmeta.com · スキルの順番: OP.GG · 効果: ゲームデータ · 勝率は一緒に出た結果であり、オーグメント単体の効果ではありません · フォント: Reggae One, Shippori Antique">승률 출처: mayhemmeta.com · 스킬 순서: OP.GG · 효과: 게임 데이터 · 승률은 함께 나온 결과라 증강 효과만의 값은 아님 · 글꼴: 넥슨 워헤이븐</p><p data-ja="Riot Gamesの公式サイトではなく、Riot Gamesの承認を受けたものでもない個人制作のページです。League of LegendsはRiot Games, Inc.の商標です。">Riot Games의 공식 사이트가 아니며 승인·후원을 받지 않은 개인 제작 페이지입니다. League of Legends는 Riot Games, Inc.의 상표입니다.</p></footer></main>
 <script>const D=/*DATA*/{}/*END*/;</script>
 <script>
 'use strict';
 const query=new URLSearchParams(location.search).get('lang'),ja=query?query==='ja':navigator.language.startsWith('ja'),t=(ko,jp)=>ja?jp:ko;
-if(ja){document.documentElement.lang='ja';for(const n of document.querySelectorAll('[data-ja]'))n.textContent=n.dataset.ja;for(const n of document.querySelectorAll('[data-ja-ph]'))n.placeholder=n.dataset.jaPh;for(const n of document.querySelectorAll('[data-ja-label]'))n.setAttribute('aria-label',n.dataset.jaLabel);for(const a of D.A||[]){a.n=a.nj;a.t=a.tj}for(const c of D.C||[])c.n=c.nj}
+if(ja){document.documentElement.lang='ja';document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Reggae+One&family=Shippori+Antique&display=swap'}));for(const n of document.querySelectorAll('[data-ja]'))n.textContent=n.dataset.ja;for(const n of document.querySelectorAll('[data-ja-ph]'))n.placeholder=n.dataset.jaPh;for(const n of document.querySelectorAll('[data-ja-label]'))n.setAttribute('aria-label',n.dataset.jaLabel);for(const a of D.A||[]){a.n=a.nj;a.t=a.tj}for(const c of D.C||[])c.n=c.nj}
 const A=D.A||[],C=D.C||[],S=D.S||{},byA=new Map(A.map(a=>[String(a.i),a])),byC=new Map(C.map(c=>[String(c.k),c])),byAug=new Map();
 for(const c of C)for(const r of S[String(c.k)]||[]){const key=String(r[0]);if(!byAug.has(key))byAug.set(key,[]);byAug.get(key).push({c,r});}
 const grades=t(['실버','골드','프리즘'],['シルバー','ゴールド','プリズム']),roles=t({Assassin:'암살자',Fighter:'전사',Mage:'마법사',Marksman:'원거리 딜러',Support:'서포터',Tank:'탱커'},{Assassin:'アサシン',Fighter:'ファイター',Mage:'メイジ',Marksman:'マークスマン',Support:'サポート',Tank:'タンク'}),collator=new Intl.Collator(t('ko','ja')),games=n=>num(n)+t('판','試合'),none=t('해당 없음 (100판 이상 기준)','該当なし（100試合以上が対象）'),noStats=t('통계 없음','データなし'),fewGames=t('표본 적음','サンプル少'),up=t('오른 폭','上昇幅'),noHit=t('검색 결과가 없어요.','検索結果がありません。'),scoreNote=t('오른 폭 = 고른 판 승률 − 안 고른 판 승률 (판수가 적으면 0에 가깝게 줄임) · 100판 이상만','上昇幅 = 選択した試合の勝率 − 選択しなかった試合の勝率（試合数が少ないほど0に近づけて補正）· 100試合以上のみ');
