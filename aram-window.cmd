@@ -2,7 +2,7 @@
 setlocal
 set "ARAM_CMD=%~f0"
 if /I "%~1"=="-SelfTest" goto selftest
-start "" "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NoLogo -STA -WindowStyle Hidden -Command ". ([scriptblock]::Create(([IO.File]::ReadAllText($env:ARAM_CMD,[Text.Encoding]::UTF8) -split '(?m)^# POWERSHELL\r?$',2)[1])) $env:ARAM_CMD"
+start "" "%SystemRoot%\System32\conhost.exe" --headless "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NoLogo -STA -WindowStyle Hidden -Command ". ([scriptblock]::Create(([IO.File]::ReadAllText($env:ARAM_CMD,[Text.Encoding]::UTF8) -split '(?m)^# POWERSHELL\r?$',2)[1])) $env:ARAM_CMD"
 exit /b
 :selftest
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NoLogo -Command ". ([scriptblock]::Create(([IO.File]::ReadAllText($env:ARAM_CMD,[Text.Encoding]::UTF8) -split '(?m)^# POWERSHELL\r?$',2)[1])) $env:ARAM_CMD -SelfTest"
@@ -280,8 +280,11 @@ function Find-Edge {
 function Show-Guide {
     if (Guide-Window) {
         [void][AramNative]::ShowWindow($handle,4)
-        $after=if ($state.Playing -and [Windows.Forms.Screen]::AllScreens.Count -eq 1) {[IntPtr](-1)} else {[IntPtr](-2)}
-        [void][AramNative]::SetWindowPos($handle,$after,0,0,0,0,0x0053)
+        # While another app is in front, Windows ignores topmost unless not-topmost is set first.
+        [void][AramNative]::SetWindowPos($handle,[IntPtr](-2),0,0,0,0,0x0053)
+        if ($state.Playing -and [Windows.Forms.Screen]::AllScreens.Count -eq 1) {
+            [void][AramNative]::SetWindowPos($handle,[IntPtr](-1),0,0,0,0,0x0053)
+        }
     }
 }
 function Close-Guide {
@@ -390,10 +393,11 @@ try {
     }
     $shell=New-Object -ComObject WScript.Shell
     $link=$shell.CreateShortcut($shortcut)
-    $link.TargetPath=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    # Windows Terminal ignores -WindowStyle Hidden, so conhost runs PowerShell without a window.
+    $link.TargetPath=Join-Path $env:SystemRoot 'System32\conhost.exe'
     $escaped=$installed.Replace("'","''")
     $command='$p='+"'$escaped'"+'; . ([scriptblock]::Create(([IO.File]::ReadAllText($p,[Text.Encoding]::UTF8) -split ''(?m)^# POWERSHELL\r?$'',2)[1])) $p'
-    $link.Arguments='-NoProfile -NoLogo -STA -WindowStyle Hidden -Command "'+$command+'"'
+    $link.Arguments='--headless "'+(Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe')+'" -NoProfile -NoLogo -STA -WindowStyle Hidden -Command "'+$command+'"'
     $link.WorkingDirectory=$env:LOCALAPPDATA; $link.WindowStyle=7; $link.Save()
     $setup.ReleaseMutex(); $setupHeld=$false
 
