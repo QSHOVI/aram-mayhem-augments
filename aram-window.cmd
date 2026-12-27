@@ -10,6 +10,8 @@ exit /b %errorlevel%
 # POWERSHELL
 param([string]$Source,[switch]$SelfTest)
 $ErrorActionPreference='Stop'
+# The site compares this with APP in template.html and offers the new file to older copies.
+$appVersion=2
 $mayhemQueues=@(2400,2401,2403,2405,2410,2450,3240,3270,3280)
 
 function New-State {
@@ -137,6 +139,7 @@ Add-Type -ReferencedAssemblies System.Windows.Forms,System.Drawing,System -TypeD
 using System;
 using System.Net;
 using System.Net.Security;
+using System.Text;
 using System.Security.Cryptography.X509Certificates;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
@@ -154,6 +157,16 @@ public static class AramNative {
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
     [DllImport("user32.dll")] public static extern bool RegisterHotKey(IntPtr h,int id,uint mods,uint key);
     [DllImport("user32.dll")] public static extern bool UnregisterHotKey(IntPtr h,int id);
+    [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(uint access,bool inherit,int pid);
+    [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+    [DllImport("kernel32.dll",CharSet=CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr h,int flags,StringBuilder path,ref int size);
+    // Process.Path is empty when the League client runs as administrator; this query still works.
+    public static string ProcessPath(int pid) {
+        IntPtr h=OpenProcess(0x1000,false,pid);
+        if (h==IntPtr.Zero) return null;
+        try { StringBuilder path=new StringBuilder(1024); int size=path.Capacity; return QueryFullProcessImageName(h,0,path,ref size) ? path.ToString() : null; }
+        finally { CloseHandle(h); }
+    }
     public static void LocalCertificate(HttpWebRequest req) {
         req.ServerCertificateValidationCallback = delegate(object sender,X509Certificate cert,X509Chain chain,SslPolicyErrors errors) {
             return req.RequestUri.Scheme == "https" && req.RequestUri.Host == "127.0.0.1";
@@ -196,7 +209,7 @@ function Read-Lcu {
     if (!$clients.Count) { return @{event='End'} }
     foreach ($client in $clients) {
         try {
-            $file=Join-Path ([IO.Path]::GetDirectoryName($client.Path)) 'lockfile'
+            $file=Join-Path ([IO.Path]::GetDirectoryName([AramNative]::ProcessPath($client.Id))) 'lockfile'
             $stream=[IO.File]::Open($file,[IO.FileMode]::Open,[IO.FileAccess]::Read,([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
             try {
                 $reader=New-Object IO.StreamReader($stream,[Text.Encoding]::UTF8)
@@ -312,7 +325,7 @@ function Open-Guide {
         }
         $r=Window-Position
         $hash=if ($state.Champion -gt 0) {"champ=$($state.Champion)"} else {'champ'}
-        $url="https://qshovi.github.io/aram-mayhem-augments/?lang=$($state.Lang)#$hash"
+        $url="https://qshovi.github.io/aram-mayhem-augments/?app=$appVersion&lang=$($state.Lang)#$hash"
         $argsList=@("--app=$url",'--inprivate',('--user-data-dir="'+$profileDir+'"'),'--no-first-run','--no-default-browser-check',
             "--window-size=$($r.Width),$($r.Height)","--window-position=$($r.X),$($r.Y)")
         $foreground=[AramNative]::GetForegroundWindow()
@@ -357,6 +370,18 @@ function Apply-Actions($actions) {
         }
     }
 }
+function New-CardIcon {
+    $bmp=New-Object Drawing.Bitmap(32,32)
+    $g=[Drawing.Graphics]::FromImage($bmp); $g.SmoothingMode='AntiAlias'
+    $g.FillPolygon((New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(240,136,180))),[Drawing.Point[]]@('9,0','23,0','28,5','28,26','23,31','9,31','4,26','4,5'))
+    $g.FillPolygon((New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(22,22,22))),[Drawing.Point[]]@('16,7','23,15','16,23','9,15'))
+    $g.Dispose()
+    [Drawing.Icon]::FromHandle($bmp.GetHicon())
+}
+function Show-Message($text) {
+    $script:messageOwner=New-Object Windows.Forms.Form -Property @{TopMost=$true}
+    try { [void][Windows.Forms.MessageBox]::Show($messageOwner,$text,'AramWindow') } finally { $messageOwner.Dispose() }
+}
 function Update-Menu {
     $openItem.Text=T '도감 열기' '図鑑を開く'
     $stopItem.Text=T '끄기' '終了'
@@ -369,6 +394,7 @@ function Check-Window {
 function Stop-Run {
     $script:stopping=$true
     if ($timer) { $timer.Stop() }
+    if ($messageOwner) { $messageOwner.Dispose() } # closes a message box that is still open
     [Windows.Forms.Application]::ExitThread()
 }
 
@@ -388,9 +414,8 @@ try {
     if (!$runHeld) { exit 1 }
     [void]$stopSignal.Reset()
     [void][IO.Directory]::CreateDirectory($homeDir)
-    if (![string]::Equals([IO.Path]::GetFullPath($Source),[IO.Path]::GetFullPath($installed),[StringComparison]::OrdinalIgnoreCase)) {
-        [IO.File]::Copy($Source,$installed,$true)
-    }
+    $firstRun=![string]::Equals([IO.Path]::GetFullPath($Source),[IO.Path]::GetFullPath($installed),[StringComparison]::OrdinalIgnoreCase)
+    if ($firstRun) { [IO.File]::Copy($Source,$installed,$true) }
     $shell=New-Object -ComObject WScript.Shell
     $link=$shell.CreateShortcut($shortcut)
     # Windows Terminal ignores -WindowStyle Hidden, so conhost runs PowerShell without a window.
@@ -403,7 +428,7 @@ try {
 
     $keys=New-Object AramHotkeys
     $tray=New-Object Windows.Forms.NotifyIcon
-    $tray.Icon=[Drawing.SystemIcons]::Application; $tray.Text='AramWindow'
+    $tray.Icon=New-CardIcon; $tray.Text='AramWindow'
     $menu=New-Object Windows.Forms.ContextMenuStrip
     $openItem=$menu.Items.Add(''); $stopItem=$menu.Items.Add(''); $removeItem=$menu.Items.Add('')
     $state.Lang=if ([Globalization.CultureInfo]::CurrentUICulture.Name -eq 'ja-JP') {'ja'} else {'ko'}
@@ -435,11 +460,38 @@ try {
         $timer.Stop()
         try { Check-Window; Apply-Actions (Decide $state Manual) } catch { Log 'Manual open failed' } finally { if (!$stopping) {$timer.Start()} }
     })
+    $tray.Add_MouseClick({ if ($_.Button -eq 'Left') { $openItem.PerformClick() } })
     $stopItem.Add_Click({ Stop-Run })
     $removeItem.Add_Click({ $script:remove=$true; Stop-Run })
     $timer.Start()
-    [Windows.Forms.Application]::Run()
-} catch { Log 'Application failed' }
+    if ($firstRun) {
+        Show-Message (T @'
+켜졌어요!
+
+이제 증바람에서 챔피언을 고르면 도감이 저절로 떠요.
+컴퓨터를 켤 때도 같이 켜지니 다시 실행하지 않아도 돼요.
+
+· 모니터가 1대면 게임이 시작될 때 숨고, F9를 누르면 다시 보여요.
+· F9를 눌러도 안 보이면 게임 설정에서 「창 모드」를 「테두리 없음」으로 바꿔 주세요.
+· 지금 열기: 시계 옆 분홍 카드 아이콘을 누르세요. 안 보이면 ^ 안에 있어요.
+· 끄기·제거: 같은 아이콘을 오른쪽 클릭하세요.
+'@ @'
+起動しました！
+
+これからはメイヘムでチャンピオンを選ぶと、図鑑が自動で開きます。
+PCの起動時に自動で立ち上がるので、もう一度実行する必要はありません。
+
+· モニターが1台なら、試合が始まると隠れ、F9でもう一度表示できます。
+· F9を押しても見えないときは、ゲームの設定で「ウィンドウモード」を「外枠無しモード」に変えてください。
+· 今すぐ開く: 時計の横にあるピンクのカードのアイコンをクリックします。見えないときは ^ の中にあります。
+· 終了・削除: 同じアイコンを右クリックします。
+'@)
+    }
+    if (!$stopping) { [Windows.Forms.Application]::Run() }
+} catch {
+    Log 'Application failed'
+    if ($firstRun) { Show-Message (T '켜지 못했어요. 컴퓨터를 다시 켠 뒤 한 번 더 실행해 주세요.' '起動できませんでした。PCを再起動してから、もう一度実行してください。') }
+}
 finally {
     if ($timer) { $timer.Stop(); $timer.Dispose() }
     if ($registered -and $keys) { [void][AramNative]::UnregisterHotKey($keys.Handle,1) }

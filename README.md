@@ -11,13 +11,17 @@
 
 [`aram-window.cmd`](https://qshovi.github.io/aram-mayhem-augments/aram-window.cmd)를 받아 한 번 실행하면, 그다음부터 증바람에서 챔피언을 고를 때 그 챔피언 화면이 저절로 뜹니다. 컴퓨터를 켤 때 같이 켜집니다.
 
-- 모니터 1대: 게임이 시작되면 숨고, 게임 중에는 F9로 보이기·숨기기. 2대: 옆 화면에 계속 떠 있습니다.
+**받는 법·켜는 법 → [https://qshovi.github.io/aram-mayhem-augments/?lang=ko#app](https://qshovi.github.io/aram-mayhem-augments/?lang=ko#app)**
+
+- 모니터 1대: 게임이 시작되면 숨고, 게임 중에는 F9로 보이기·숨기기. 2대: 옆 화면에 계속 떠 있습니다. F9를 눌러도 안 보이면 게임 설정에서 창 모드를 「테두리 없음」으로 바꾸세요.
 - 끄기·제거: 작업 표시줄 오른쪽 알림 영역 아이콘의 메뉴.
 - 이 컴퓨터의 롤 클라이언트에서 언어, 게임 모드, 고른 챔피언을 읽기만 합니다. 게임 자체는 건드리지 않습니다.
 
 [`aram-window.cmd`](https://qshovi.github.io/aram-mayhem-augments/aram-window.cmd) をダウンロードして一度実行すると、次からはメイヘムでチャンピオンを選んだときに、そのチャンピオンのページが自動で開きます。PCの起動時に自動で立ち上がります。
 
-- モニター1台: 試合が始まると隠れ、試合中はF9で表示・非表示。2台: となりの画面に表示したままになります。
+**ダウンロードとはじめかた → [https://qshovi.github.io/aram-mayhem-augments/?lang=ja#app](https://qshovi.github.io/aram-mayhem-augments/?lang=ja#app)**
+
+- モニター1台: 試合が始まると隠れ、試合中はF9で表示・非表示。2台: となりの画面に表示したままになります。F9を押しても見えないときは、ゲームの設定でウィンドウモードを「外枠無しモード」に変えてください。
 - 終了・削除: タスクバー右側の通知領域にあるアイコンのメニューから。
 - このPCのLoLクライアントから言語、ゲームモード、選んだチャンピオンを読み取るだけです。ゲーム本体には触れません。
 

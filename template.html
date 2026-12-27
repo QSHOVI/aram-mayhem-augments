@@ -218,6 +218,13 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
 .words dt {font-weight:750}
 .words dd {margin:0;color:var(--muted)}
 .start>section>.muted {margin-bottom:15px}
+.app-link {display:inline-block;margin-bottom:16px;color:var(--pink);font-weight:700;padding:10px 0}
+#app-screen {max-width:760px;display:grid;gap:14px}
+#app-screen ol,#app-screen ul {margin:0;padding-left:1.4em;display:grid;gap:12px;font-size:17px}
+#app-screen li p {color:var(--muted);font-size:15px;margin-top:3px}
+#app-screen .panel {padding:18px 20px;display:grid;gap:12px}
+.download {justify-self:start;background:var(--pink);color:var(--ink);font-weight:700;font-size:19px;text-decoration:none;border-radius:8px;padding:13px 24px}
+.app-link:focus-visible,.download:focus-visible {outline:3px solid var(--text);outline-offset:3px}
 .foot {font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:17px 0;margin-top:28px}
 .foot a {color:var(--text);display:inline-block;padding:12px 0}
 .sr {position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}
@@ -297,6 +304,7 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
 <section id="champ-screen" hidden>
   <div id="champ-main">
     <h2 class="main-title" data-ja="どのチャンピオンを使う？">어떤 챔피언이에요?</h2>
+    <a id="app-link" class="app-link" href="#app" data-ja="このページを自動で開く（Windows）" hidden>챔피언을 고르면 저절로 뜨게 하기 (윈도우)</a>
     <div class="champ-controls"><label class="sr" for="champ-search" data-ja="チャンピオン名で検索">챔피언 이름 검색</label><input id="champ-search" type="search" placeholder="챔피언 이름 · 초성 · 영어 검색" data-ja-ph="チャンピオン名・英語名で検索"><label class="sr" for="champ-role" data-ja="ロールで絞り込み">역할 필터</label><select id="champ-role"><option value="" data-ja="すべてのロール">모든 역할</option></select></div>
     <div id="shortcuts"></div>
     <div class="statsline"><span id="champ-count" aria-live="polite"></span></div>
@@ -304,7 +312,25 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
   </div>
   <section id="champ-detail" hidden></section>
 </section>
-<footer class="foot"><p><a href="aram-window.cmd" download data-ja="チャンピオンを選ぶとこのページが自動で開くWindows用プログラム（ダウンロード）">챔피언을 고르면 이 페이지가 저절로 뜨는 윈도우 프로그램 받기</a></p><p data-ja="勝率の出典: mayhemmeta.com · スキルの順番: OP.GG · 効果: ゲームデータ · 勝率は一緒に出た結果であり、オーグメント単体の効果ではありません · フォント: Reggae One, Shippori Antique">승률 출처: mayhemmeta.com · 스킬 순서: OP.GG · 효과: 게임 데이터 · 승률은 함께 나온 결과라 증강 효과만의 값은 아님 · 글꼴: 넥슨 워헤이븐</p><p data-ja="Riot Gamesの公式サイトではなく、Riot Gamesの承認を受けたものでもない個人制作のページです。League of LegendsはRiot Games, Inc.の商標です。">Riot Games의 공식 사이트가 아니며 승인·후원을 받지 않은 개인 제작 페이지입니다. League of Legends는 Riot Games, Inc.의 상표입니다.</p></footer></main>
+<section id="app-screen" hidden>
+  <h2 data-ja="チャンピオンを選ぶと図鑑が自動で開くようにする">챔피언을 고르면 도감이 저절로 뜨게 하기</h2>
+  <p data-ja="Windows 10・11用です。一度実行するだけで、次からはメイヘムでチャンピオンを選ぶたびに、そのチャンピオンのページが開きます。">윈도우 10·11용이에요. 한 번만 실행하면 그다음부터는 증바람에서 챔피언을 고를 때마다 그 챔피언 화면이 떠요.</p>
+  <a class="download" href="aram-window.cmd" download data-ja="ダウンロード">프로그램 받기</a>
+  <div class="panel"><h3 data-ja="はじめかた">켜는 법</h3><ol>
+  <li><span data-ja="上のボタンでファイルをダウンロードします。">위 버튼을 눌러 파일을 받으세요.</span><p data-ja="ブラウザーに止められたら、ダウンロード一覧でこのファイルを残すほう（保存・保持）を選びます。">브라우저가 막으면 다운로드 목록에서 이 파일을 남기는 쪽(유지·저장)을 고르세요.</p></li>
+  <li><span data-ja="ダウンロードした aram-window.cmd をダブルクリックします。">받은 aram-window.cmd 파일을 더블클릭하세요.</span><p data-ja="警告が出たら「実行」を押します。「WindowsによってPCが保護されました」と出たら「詳細情報」を押してから「実行」です。個人制作で署名のないファイルのため、この警告が出ます。">경고창이 뜨면 「실행」을 누르세요. 「Windows의 PC 보호」 화면이면 「추가 정보」를 누른 뒤 「실행」이에요. 개인이 만들어 서명이 없는 파일이라 뜨는 경고예요.</p></li>
+  <li><span data-ja="「起動しました！」と表示されたら完了です。">「켜졌어요!」 안내창이 뜨면 끝이에요.</span></li>
+  </ol></div>
+  <div class="panel"><h3 data-ja="表示が出ないとき">안내창이 안 뜨면</h3><p data-ja="ファイルを右クリック →「プロパティ」→ 一番下の「許可する」にチェック →「OK」を押し、もう一度ダブルクリックします。それでも動かないときは、このサイトをそのまま開いて使えます。内容は同じです。">받은 파일을 오른쪽 클릭 → 속성 → 맨 아래 「차단 해제」에 체크 → 확인을 누르고 다시 더블클릭하세요. 그래도 안 되면 이 사이트를 그냥 열어서 보면 돼요. 내용은 같아요.</p></div>
+  <div class="panel"><h3 data-ja="使いかた">쓰는 법</h3><ul>
+  <li><span data-ja="モニター1台: 試合が始まると隠れ、F9を押すたびに表示・非表示が切り替わります。">모니터 1대: 게임이 시작되면 숨고, F9를 누를 때마다 보였다 숨어요.</span><p data-ja="F9を押しても見えないときは、ゲームの設定で「ウィンドウモード」を「外枠無しモード」に変えてください。">F9를 눌러도 안 보이면 게임 설정에서 「창 모드」를 「테두리 없음」으로 바꾸세요.</p></li>
+  <li><span data-ja="モニター2台: となりの画面に表示したままになります。">모니터 2대: 옆 화면에 계속 떠 있어요.</span></li>
+  <li><span data-ja="今すぐ開く: 時計の横にあるピンクのカードのアイコンをクリックします。">지금 열기: 시계 옆 분홍 카드 아이콘을 누르세요.</span><p data-ja="見えないときは ^ の中にあります。">안 보이면 ^ 안에 있어요.</p></li>
+  <li><span data-ja="終了・削除: 同じアイコンを右クリックします。">끄기·제거: 같은 아이콘을 오른쪽 클릭하세요.</span></li>
+  </ul></div>
+  <p class="muted" data-ja="このPCのLoLクライアントから、言語・ゲームモード・選んだチャンピオンだけを読み取ります。アカウント情報の保存や送信はせず、ゲームのファイルも変更しません。PCの起動時に自動で立ち上がります。">이 컴퓨터의 롤 클라이언트에서 언어, 게임 모드, 고른 챔피언만 읽어요. 계정 정보를 저장하거나 보내지 않고, 게임 파일도 바꾸지 않아요. 컴퓨터를 켤 때 같이 켜져요.</p>
+  </section>
+<footer class="foot"><p><a href="#app" data-ja="チャンピオンを選ぶとこのページが自動で開くWindows用プログラム">챔피언을 고르면 이 페이지가 저절로 뜨는 윈도우 프로그램</a></p><p data-ja="勝率の出典: mayhemmeta.com · スキルの順番: OP.GG · 効果: ゲームデータ · 勝率は一緒に出た結果であり、オーグメント単体の効果ではありません · フォント: Reggae One, Shippori Antique">승률 출처: mayhemmeta.com · 스킬 순서: OP.GG · 효과: 게임 데이터 · 승률은 함께 나온 결과라 증강 효과만의 값은 아님 · 글꼴: 넥슨 워헤이븐</p><p data-ja="Riot Gamesの公式サイトではなく、Riot Gamesの承認を受けたものでもない個人制作のページです。League of LegendsはRiot Games, Inc.の商標です。">Riot Games의 공식 사이트가 아니며 승인·후원을 받지 않은 개인 제작 페이지입니다. League of Legends는 Riot Games, Inc.의 상표입니다.</p></footer></main>
 <script>const D=/*DATA*/{}/*END*/;</script>
 <script>
 'use strict';
@@ -541,12 +567,13 @@ sec(t('나오면 고르기 좋은 챔피언','出たら選びたいチャンピ�
 sec(t('자주 나오는 말','よく出てくる言葉'),add(el('dl','words'),...B.words.map(w=>add(el('div'),el('dt','',L(w)),el('dd','',L(w.slice(2))))))))}
 
 function route(){
-  const m=location.hash.match(/^#(start(?!=)|aug|champ)(?:=(\d+))?$/);
+  const m=location.hash.match(/^#((?:start|app)(?!=)|aug|champ)(?:=(\d+))?$/);
   const prior=currentRoute,priorSelected=selected;
   screen=m?m[1]:'champ';
-  selected=m&&m[2]&&screen!=='start'&&(screen==='aug'?byA:byC).has(m[2])?m[2]:null;
+  selected=m&&m[2]&&(screen==='aug'?byA:byC).has(m[2])?m[2]:null;
   currentRoute='#'+screen+(selected?'='+selected:'');
   if(screen==='aug')lastAug=selected;else if(screen==='champ'){lastChamp=selected;if(priorSelected!==selected)expandedRecommendations=false}
+  $('app-screen').hidden=screen!=='app';
   for(const s of ['start','aug','champ']){
     $('tab-'+s).setAttribute('aria-pressed',String(screen===s));
     $(s+'-screen').hidden=screen!==s;
@@ -554,12 +581,12 @@ function route(){
   if(screen==='start')renderStart();
   else if(screen==='aug'){
     renderAugDetail();if(!selected)renderAugList();
-  }else{
+  }else if(screen==='champ'){
     renderChampDetail();if(!selected){renderShortcuts();renderChampPicker()}
   }
   if(routeFocus||prior){
     routeFocus=false;
-    const heading=selected?$(screen+'-detail').querySelector('h2'):screen==='champ'?$('champ-main').querySelector('h2'):$('tab-'+screen);
+    const heading=selected?$(screen+'-detail').querySelector('h2'):screen==='champ'?$('champ-main').querySelector('h2'):screen==='app'?$('app-screen').querySelector('h2'):$('tab-'+screen);
     if(heading){if(heading.tagName==='H2')heading.tabIndex=-1;heading.focus({preventScroll:true})}
     window.scrollTo(0,selected?0:positions.get(currentRoute)||0);
   }
@@ -568,6 +595,10 @@ $('patch').append(el('strong','',t('패치 ','パッチ ')+(D.patch||'—')),doc
 $('lang').textContent=t('日本語','한국어');$('lang').lang=t('ja','ko');$('lang').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('lang',t('ja','ko'));location.href=u});
 $('tab-start').addEventListener('click',()=>go('start',null));$('tab-aug').addEventListener('click',()=>go('aug',screen==='aug'?null:lastAug));$('tab-champ').addEventListener('click',()=>go('champ',screen==='champ'?null:lastChamp));
 $('aug-search').addEventListener('input',renderAugList);$('aug-sort').addEventListener('change',renderAugList);$('champ-search').addEventListener('input',renderChampPicker);$('champ-role').addEventListener('change',renderChampPicker);
+// 자동 창 프로그램이 ?app=버전 으로 연다. aram-window.cmd 의 $appVersion 을 올리면 APP 도 같이 올린다
+const APP=2,appVersion=Number(new URLSearchParams(location.search).get('app'));
+if(appVersion&&appVersion<APP){const n=$('app-link');n.textContent=t('이 창을 띄우는 프로그램의 새 버전이 나왔어요 · 받기','このウィンドウを開くプログラムの新しいバージョンがあります');n.hidden=false;document.querySelector('main').prepend(n)}
+else $('app-link').hidden=!!appVersion||!navigator.userAgent.includes('Windows');
 for(const [k,v] of Object.entries(roles)){const o=el('option','',v);o.value=k;$('champ-role').append(o)}
 renderGrades();
 window.addEventListener('hashchange',()=>{if(!routeFocus&&currentRoute)positions.set(currentRoute,scrollY);route()});

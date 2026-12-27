@@ -42,6 +42,11 @@ for i, h in how.items():
     if any(f) and not all(x and x.strip() for x in f) or re.search('[가-힣]', f[1] or '') or re.search('[ぁ-んァ-ヶ]', f[0] or ''):
         raise ValueError(f'skills.json {i}: 점멸 연계는 한국어·일본어 둘 다 있거나 둘 다 없어야 함')
     champs[i]['h'] = h
+
+# 자동 창 프로그램 버전이 화면 쪽과 다르면 새 버전 안내가 틀리므로 멈춘다
+program = (root / 'aram-window.cmd').read_text(encoding='utf-8')
+if re.search(r'\$appVersion=(\d+)', program)[1] != re.search(r'const APP=(\d+)', template)[1]:
+    raise ValueError('aram-window.cmd 의 $appVersion 과 template.html 의 APP 이 다름')
 raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 out = root / '증바람.html'
 out.write_text(before + head + raw.strip().replace('</', '<\\/') + tail + after, encoding='utf-8')
