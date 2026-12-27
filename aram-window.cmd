@@ -11,7 +11,7 @@ exit /b %errorlevel%
 param([string]$Source,[switch]$SelfTest)
 $ErrorActionPreference='Stop'
 # The site compares this with APP in template.html and offers the new file to older copies.
-$appVersion=4
+$appVersion=5
 $mayhemQueues=@(2400,2401,2403,2405,2410,2450,3240,3270,3280)
 
 function New-State {
@@ -156,8 +156,6 @@ public static class AramNative {
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
-    [DllImport("user32.dll")] public static extern bool RegisterHotKey(IntPtr h,int id,uint mods,uint key);
-    [DllImport("user32.dll")] public static extern bool UnregisterHotKey(IntPtr h,int id);
     [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(uint access,bool inherit,int pid);
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr h,int flags,StringBuilder path,ref int size);
@@ -207,15 +205,25 @@ public static class AramPage {
     }
 }
 public sealed class AramHotkeys : NativeWindow, IDisposable {
+    [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
     public event EventHandler Pressed;
     public event EventHandler Received;
-    public AramHotkeys() { CreateHandle(new CreateParams()); }
+    readonly Timer watch=new Timer(); bool down;
+    public AramHotkeys() { CreateHandle(new CreateParams()); watch.Interval=30; watch.Tick+=delegate { Look(); }; }
+    // RegisterHotKey does not fire while the game is in front, so only F9 is read, and only during a match.
+    public void Watch(bool on) { if (on) { GetAsyncKeyState(0x78); down=true; } watch.Enabled=on; }
+    void Look() {
+        int now=GetAsyncKeyState(0x78); bool was=down; // low bit: tapped since the last look
+        down=(now&0x8000)!=0;
+        if (was || (now&0x8001)==0) return;
+        foreach (int other in new int[]{0x10,0x11,0x12}) if ((GetAsyncKeyState(other)&0x8000)!=0) return; // Shift, Ctrl, Alt
+        if (Pressed!=null) Pressed(this,EventArgs.Empty);
+    }
     protected override void WndProc(ref Message m) {
-        if (m.Msg==0x0312 && m.WParam.ToInt32()==1 && Pressed!=null) Pressed(this,EventArgs.Empty);
-        else if (m.Msg==0x8001 && Received!=null) Received(this,EventArgs.Empty);
+        if (m.Msg==0x8001 && Received!=null) Received(this,EventArgs.Empty);
         else base.WndProc(ref m);
     }
-    public void Dispose() { DestroyHandle(); }
+    public void Dispose() { watch.Dispose(); DestroyHandle(); }
 }
 // The client pushes changes here, so nothing has to ask it repeatedly (frequent requests make it stop answering).
 public static class AramEvents {
@@ -319,7 +327,7 @@ function Read-Lcu {
 $state=New-State
 $edge=$null; $handle=[IntPtr]::Zero; $lastPosition=''
 $lastPoll=@{event='End'}; $polled=[DateTime]::MinValue; $pushed=$false; $failed=$false
-$registered=$false; $warnedEdge=$false; $warnedF9=$false; $remove=$false; $stopping=$false
+$warnedEdge=$false; $remove=$false; $stopping=$false
 function T($ko,$ja) { if ($state.Lang -eq 'ja') {$ja} else {$ko} }
 function Guide-Window {
     if (!$edge -or $handle -eq [IntPtr]::Zero -or ![AramNative]::IsWindow($handle)) { return $false }
@@ -450,17 +458,8 @@ function Apply-Actions($actions) {
             'CLOSE' { Close-Guide }
             'HIDE' { Save-Position; if (Guide-Window) { [void][AramNative]::ShowWindow($handle,0) } }
             'SHOW' { Show-Guide }
-            'F9_ON' {
-                $script:registered=[AramNative]::RegisterHotKey($keys.Handle,1,0x4000,0x78)
-                if (!$registered -and !$script:warnedF9) {
-                    $script:warnedF9=$true
-                    $tray.ShowBalloonTip(4000,'AramWindow',(T 'F9를 다른 프로그램이 쓰고 있어요.' 'F9 は別のプログラムが使用中です。'),[Windows.Forms.ToolTipIcon]::Warning)
-                    Log 'F9 unavailable'
-                }
-            }
-            'F9_OFF' {
-                if ($registered) { [void][AramNative]::UnregisterHotKey($keys.Handle,1); $script:registered=$false }
-            }
+            'F9_ON' { $keys.Watch($true) }
+            'F9_OFF' { $keys.Watch($false) }
         }
     }
 }
@@ -583,7 +582,7 @@ try {
     })
     $keys.add_Pressed({
         $timer.Stop()
-        try { Check-Window; Apply-Actions (Decide $state F9) } catch { Log 'F9 failed' } finally { if (!$stopping) {$timer.Start()} }
+        try { Log 'F9'; Check-Window; Apply-Actions (Decide $state F9) } catch { Log 'F9 failed' } finally { if (!$stopping) {$timer.Start()} }
     })
     $keys.add_Received({
         if (!$timer.Enabled) { return } # another step is running; the next tick reads the queue
@@ -636,7 +635,6 @@ PCの起動時に自動で立ち上がるので、もう一度実行する必要
 }
 finally {
     if ($timer) { $timer.Stop(); $timer.Dispose() }
-    if ($registered -and $keys) { [void][AramNative]::UnregisterHotKey($keys.Handle,1) }
     Close-Guide
     if ($keys) { $keys.Dispose() }
     if ($tray) { $tray.Visible=$false; $tray.Dispose() }

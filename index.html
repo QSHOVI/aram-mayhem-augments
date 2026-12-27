@@ -596,7 +596,7 @@ $('lang').textContent=t('日本語','한국어');$('lang').lang=t('ja','ko');$('
 $('tab-start').addEventListener('click',()=>go('start',null));$('tab-aug').addEventListener('click',()=>go('aug',screen==='aug'?null:lastAug));$('tab-champ').addEventListener('click',()=>go('champ',screen==='champ'?null:lastChamp));
 $('aug-search').addEventListener('input',renderAugList);$('aug-sort').addEventListener('change',renderAugList);$('champ-search').addEventListener('input',renderChampPicker);$('champ-role').addEventListener('change',renderChampPicker);
 // 자동 창 프로그램이 ?app=버전 으로 연다. aram-window.cmd 의 $appVersion 을 올리면 APP 도 같이 올린다
-const APP=4,appVersion=Number(new URLSearchParams(location.search).get('app'));
+const APP=5,appVersion=Number(new URLSearchParams(location.search).get('app'));
 if(appVersion&&appVersion<APP){const n=$('app-link');n.textContent=t('이 창을 띄우는 프로그램의 새 버전이 나왔어요 · 받기','このウィンドウを開くプログラムの新しいバージョンがあります');n.hidden=false;document.querySelector('main').prepend(n)}
 else $('app-link').hidden=!!appVersion||!navigator.userAgent.includes('Windows');
 // 프로그램이 이 보이지 않는 칸에 챔피언 번호를 써서 창을 새로 열지 않고 화면만 바꾼다
