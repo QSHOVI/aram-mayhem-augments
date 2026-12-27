@@ -466,7 +466,7 @@ function renderAugDetail(){
     group(t('잘 맞는 챔피언','相性の良いチャンピオン'),all.filter(o=>o.r[4]>0).sort((x,y)=>y.r[4]-x.r[4]).slice(0,5)),
     group(t('안 맞는 챔피언','相性の悪いチャンピオン'),all.filter(o=>o.r[4]<0).sort((x,y)=>x.r[4]-y.r[4]).slice(0,3)));
 }
-const favKey='aram-mayhem-fav',favName=t('내 챔피언','マイチャンピオン');let favs=['Pyke','Yuumi','Lux'];
+const favKey='aram-mayhem-fav',favName=t('내 챔피언','マイチャンピオン');let favs=[];
 try{const v=JSON.parse(localStorage.getItem(favKey));if(Array.isArray(v))favs=v.filter((id,i)=>v.indexOf(id)===i&&C.some(c=>c.id===id))}catch{}
 function renderShortcuts(){
   const p=$('shortcuts'),list=favs.map(id=>C.find(c=>c.id===id)).filter(Boolean);
