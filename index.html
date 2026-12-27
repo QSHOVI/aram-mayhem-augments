@@ -323,7 +323,7 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
   </ol></div>
   <div class="panel"><h3 data-ja="表示が出ないとき">안내창이 안 뜨면</h3><p data-ja="ファイルを右クリック →「プロパティ」→ 一番下の「許可する」にチェック →「OK」を押し、もう一度ダブルクリックします。それでも動かないときは、このサイトをそのまま開いて使えます。内容は同じです。">받은 파일을 오른쪽 클릭 → 속성 → 맨 아래 「차단 해제」에 체크 → 확인을 누르고 다시 더블클릭하세요. 그래도 안 되면 이 사이트를 그냥 열어서 보면 돼요. 내용은 같아요.</p></div>
   <div class="panel"><h3 data-ja="使いかた">쓰는 법</h3><ul>
-  <li><span data-ja="モニター1台: 試合が始まると隠れ、F9を押すたびに表示・非表示が切り替わります。">모니터 1대: 게임이 시작되면 숨고, F9를 누를 때마다 보였다 숨어요.</span><p data-ja="F9を押しても見えないときは、ゲームの設定で「ウィンドウモード」を「外枠無しモード」に変えてください。">F9를 눌러도 안 보이면 게임 설정에서 「창 모드」를 「테두리 없음」으로 바꾸세요.</p></li>
+  <li><span data-ja="モニター1台: 試合が始まると隠れ、F9を押すたびに表示・非表示が切り替わります。">모니터 1대: 게임이 시작되면 숨고, F9를 누를 때마다 보였다 숨어요.</span><p data-ja="ずっと表示したいときは、時計の横のピンクのカードを右クリックして「試合中も表示したままにする」をオンにします。">계속 띄워 두려면 시계 옆 분홍 카드를 오른쪽 클릭해 「게임 중에도 계속 띄우기」를 켜세요.</p><p data-ja="F9を押しても見えないときは、ゲームの設定で「ウィンドウモード」を「外枠無しモード」に変えてください。">F9를 눌러도 안 보이면 게임 설정에서 「창 모드」를 「테두리 없음」으로 바꾸세요.</p></li>
   <li><span data-ja="モニター2台: となりの画面に表示したままになります。">모니터 2대: 옆 화면에 계속 떠 있어요.</span></li>
   <li><span data-ja="今すぐ開く: 時計の横にあるピンクのカードのアイコンをクリックします。">지금 열기: 시계 옆 분홍 카드 아이콘을 누르세요.</span><p data-ja="見えないときは ^ の中にあります。">안 보이면 ^ 안에 있어요.</p></li>
   <li><span data-ja="終了・削除: 同じアイコンを右クリックします。">끄기·제거: 같은 아이콘을 오른쪽 클릭하세요.</span></li>
@@ -596,7 +596,7 @@ $('lang').textContent=t('日本語','한국어');$('lang').lang=t('ja','ko');$('
 $('tab-start').addEventListener('click',()=>go('start',null));$('tab-aug').addEventListener('click',()=>go('aug',screen==='aug'?null:lastAug));$('tab-champ').addEventListener('click',()=>go('champ',screen==='champ'?null:lastChamp));
 $('aug-search').addEventListener('input',renderAugList);$('aug-sort').addEventListener('change',renderAugList);$('champ-search').addEventListener('input',renderChampPicker);$('champ-role').addEventListener('change',renderChampPicker);
 // 자동 창 프로그램이 ?app=버전 으로 연다. aram-window.cmd 의 $appVersion 을 올리면 APP 도 같이 올린다
-const APP=2,appVersion=Number(new URLSearchParams(location.search).get('app'));
+const APP=3,appVersion=Number(new URLSearchParams(location.search).get('app'));
 if(appVersion&&appVersion<APP){const n=$('app-link');n.textContent=t('이 창을 띄우는 프로그램의 새 버전이 나왔어요 · 받기','このウィンドウを開くプログラムの新しいバージョンがあります');n.hidden=false;document.querySelector('main').prepend(n)}
 else $('app-link').hidden=!!appVersion||!navigator.userAgent.includes('Windows');
 for(const [k,v] of Object.entries(roles)){const o=el('option','',v);o.value=k;$('champ-role').append(o)}

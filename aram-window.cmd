@@ -11,12 +11,12 @@ exit /b %errorlevel%
 param([string]$Source,[switch]$SelfTest)
 $ErrorActionPreference='Stop'
 # The site compares this with APP in template.html and offers the new file to older copies.
-$appVersion=2
+$appVersion=3
 $mayhemQueues=@(2400,2401,2403,2405,2410,2450,3240,3270,3280)
 
 function New-State {
     @{Active=$false; Playing=$false; Champion=0; Lang='ko'; Open=$false; Hidden=$false
-      Closed=$false; HidOnce=$false; Hotkey=$false; Failures=0}
+      Closed=$false; HidOnce=$false; Hotkey=$false; Keep=$false}
 }
 # Pure state transition; no window, process, timer or network access.
 function Decide($s,$event,$phase='',$mode='',$queue=0,$champ=0,$screens=1,$lang='ko') {
@@ -36,13 +36,8 @@ function Decide($s,$event,$phase='',$mode='',$queue=0,$champ=0,$screens=1,$lang=
             else { $s.Hidden=$false; $actions.Add('SHOW') }
             return $actions.ToArray()
         }
-        'Failure' {
-            $s.Failures++
-            if ($s.Failures -lt 5) { return }
-            $event='End'
-        }
         'Poll' {
-            $s.Failures=0; $s.Lang=$lang
+            $s.Lang=$lang
             if (($mode -ne 'KIWI' -and $queue -notin $mayhemQueues) -or
                 $phase -notin @('ChampSelect','GameStart','InProgress','Reconnect')) { $event='End' }
         }
@@ -52,7 +47,7 @@ function Decide($s,$event,$phase='',$mode='',$queue=0,$champ=0,$screens=1,$lang=
         if ($s.Active -and $s.Open) { $actions.Add('CLOSE') }
         if ($s.Active) { $s.Open=$false; $s.Hidden=$false }
         $s.Active=$false; $s.Playing=$false; $s.Hotkey=$false; $s.Champion=0
-        $s.Closed=$false; $s.HidOnce=$false; $s.Failures=0
+        $s.Closed=$false; $s.HidOnce=$false
         return $actions.ToArray()
     }
     if ($event -ne 'Poll') { return }
@@ -71,7 +66,7 @@ function Decide($s,$event,$phase='',$mode='',$queue=0,$champ=0,$screens=1,$lang=
             if (!$s.Hotkey) { $s.Hotkey=$true; $actions.Add('F9_ON') }
             if (!$s.HidOnce) {
                 $s.HidOnce=$true
-                if ($s.Open -and !$s.Hidden) { $s.Hidden=$true; $actions.Add('HIDE') }
+                if ($s.Open -and !$s.Hidden) { if ($s.Keep) { $actions.Add('SHOW') } else { $s.Hidden=$true; $actions.Add('HIDE') } }
             }
         } elseif ($s.Hotkey) { $s.Hotkey=$false; $actions.Add('F9_OFF') }
     }
@@ -109,9 +104,14 @@ if ($SelfTest) {
         Check '5b swap B' 'SWAP' (Decide $s Poll ChampSelect KIWI 2400 99)
         $s=New-State
         Check '6a select' 'OPEN' (Decide $s Poll ChampSelect KIWI 2400 555)
-        for ($i=1;$i -lt 5;$i++) { Check "6b failure $i" '' (Decide $s Failure) }
-        Check '6c failure 5' 'CLOSE' (Decide $s Failure)
-        Write-Output 'SelfTest: 6/6 PASS'
+        for ($i=1;$i -lt 20;$i++) { if (Decide $s Failure) { throw 'FAIL a slow client closed the guide' } }
+        Check '6b back after failures' '' (Decide $s Poll ChampSelect KIWI 2400 555)
+        $s=New-State; $s.Keep=$true
+        Check '7a select' 'OPEN' (Decide $s Poll ChampSelect KIWI 2400 555)
+        Check '7b keep in game' 'F9_ON,SHOW' (Decide $s Poll GameStart KIWI 2400 0 1)
+        Check '7c still in game' '' (Decide $s Poll InProgress KIWI 2400 0 1)
+        Check '7d F9' 'HIDE' (Decide $s F9)
+        Write-Output 'SelfTest: 7/7 PASS'
         exit 0
     } catch { Write-Output $_.Exception.Message; exit 1 }
 }
@@ -123,6 +123,7 @@ $shortcut=Join-Path ([Environment]::GetFolderPath('Startup')) 'AramWindow.lnk'
 $profileDir=Join-Path $homeDir 'edge'
 $logFile=Join-Path $homeDir 'log.txt'
 $positionFile=Join-Path $homeDir 'window.txt'
+$keepFile=Join-Path $homeDir 'keep.txt'
 $utf8=New-Object Text.UTF8Encoding($false)
 function Log([string]$code) {
     try {
@@ -204,12 +205,22 @@ function Get-Lcu([int]$port,[string]$auth,[string]$endpoint) {
         try { ConvertFrom-Json -InputObject ($body.ReadToEnd()) } finally { $body.Dispose() }
     } finally { $response.Dispose() }
 }
+# Read from the settings file: asking the client (/riotclient/region-locale) every poll makes it stop answering.
+function Client-Language($dir) {
+    try {
+        $yaml=[IO.File]::ReadAllText((Join-Path $dir 'Config\LeagueClientSettings.yaml'),[Text.Encoding]::UTF8)
+        if ($yaml -match '(?m)^\s+locale:\s*"?([A-Za-z_]+)') { if ($Matches[1] -eq 'ja_JP') { return 'ja' } else { return 'ko' } }
+    } catch {}
+    $state.Lang
+}
 function Read-Lcu {
-    $clients=@(Get-Process -Name LeagueClientUx -ErrorAction SilentlyContinue)
+    # LeagueClientUx may exit during a match; LeagueClient stays.
+    $clients=@(Get-Process -Name LeagueClient,LeagueClientUx -ErrorAction SilentlyContinue)
     if (!$clients.Count) { return @{event='End'} }
-    foreach ($client in $clients) {
+    $dirs=@($clients | ForEach-Object { $path=[AramNative]::ProcessPath($_.Id); if ($path) { [IO.Path]::GetDirectoryName($path) } } | Select-Object -Unique)
+    foreach ($dir in $dirs) {
         try {
-            $file=Join-Path ([IO.Path]::GetDirectoryName([AramNative]::ProcessPath($client.Id))) 'lockfile'
+            $file=Join-Path $dir 'lockfile'
             $stream=[IO.File]::Open($file,[IO.FileMode]::Open,[IO.FileAccess]::Read,([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
             try {
                 $reader=New-Object IO.StreamReader($stream,[Text.Encoding]::UTF8)
@@ -221,8 +232,7 @@ function Read-Lcu {
                 !$parts[3] -or $parts[4] -ne 'https') { continue }
             $auth='Basic '+[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('riot:'+$parts[3]))
             try {
-                $locale=Get-Lcu $port $auth '/riotclient/region-locale'
-                $lang=if ($locale.locale -eq 'ja_JP') {'ja'} else {'ko'}
+                $lang=Client-Language $dir
                 $session=Get-Lcu $port $auth '/lol-gameflow/v1/session'
                 if ($null -eq $session) { return @{event='End';lang=$lang} }
                 $phase=[string]$session.phase; $queue=$session.gameData.queue; $champ=0
@@ -297,6 +307,11 @@ function Show-Guide {
         [void][AramNative]::SetWindowPos($handle,[IntPtr](-2),0,0,0,0,0x0053)
         if ($state.Playing -and [Windows.Forms.Screen]::AllScreens.Count -eq 1) {
             [void][AramNative]::SetWindowPos($handle,[IntPtr](-1),0,0,0,0,0x0053)
+            # Kept open in game: leave the lower right corner free for the minimap.
+            $r=New-Object AramNative+RECT; $limit=[int]([Windows.Forms.Screen]::PrimaryScreen.WorkingArea.Height*0.65)
+            if ($state.Keep -and [AramNative]::GetWindowRect($handle,[ref]$r) -and ($r.Bottom-$r.Top) -gt $limit) {
+                [void][AramNative]::SetWindowPos($handle,[IntPtr]::Zero,0,0,$r.Right-$r.Left,$limit,0x0016)
+            }
         }
     }
 }
@@ -384,6 +399,8 @@ function Show-Message($text) {
 }
 function Update-Menu {
     $openItem.Text=T '도감 열기' '図鑑を開く'
+    $keepItem.Text=T '게임 중에도 계속 띄우기' '試合中も表示したままにする'
+    $keepItem.Checked=$state.Keep
     $stopItem.Text=T '끄기' '終了'
     $removeItem.Text=T '제거' '削除'
 }
@@ -430,8 +447,9 @@ try {
     $tray=New-Object Windows.Forms.NotifyIcon
     $tray.Icon=New-CardIcon; $tray.Text='AramWindow'
     $menu=New-Object Windows.Forms.ContextMenuStrip
-    $openItem=$menu.Items.Add(''); $stopItem=$menu.Items.Add(''); $removeItem=$menu.Items.Add('')
+    $openItem=$menu.Items.Add(''); $keepItem=$menu.Items.Add(''); $stopItem=$menu.Items.Add(''); $removeItem=$menu.Items.Add('')
     $state.Lang=if ([Globalization.CultureInfo]::CurrentUICulture.Name -eq 'ja-JP') {'ja'} else {'ko'}
+    $state.Keep=[IO.File]::Exists($keepFile)
     Update-Menu
     $tray.ContextMenuStrip=$menu; $tray.Visible=$true
     $timer=New-Object Windows.Forms.Timer
@@ -460,6 +478,12 @@ try {
         $timer.Stop()
         try { Check-Window; Apply-Actions (Decide $state Manual) } catch { Log 'Manual open failed' } finally { if (!$stopping) {$timer.Start()} }
     })
+    $keepItem.Add_Click({
+        $state.Keep=!$state.Keep
+        try { if ($state.Keep) { [IO.File]::WriteAllText($keepFile,'1') } else { [IO.File]::Delete($keepFile) } } catch { Log 'Keep save failed' }
+        Update-Menu
+        if ($state.Keep -and $state.Playing) { $openItem.PerformClick() }
+    })
     $tray.Add_MouseClick({ if ($_.Button -eq 'Left') { $openItem.PerformClick() } })
     $stopItem.Add_Click({ Stop-Run })
     $removeItem.Add_Click({ $script:remove=$true; Stop-Run })
@@ -472,6 +496,7 @@ try {
 컴퓨터를 켤 때도 같이 켜지니 다시 실행하지 않아도 돼요.
 
 · 모니터가 1대면 게임이 시작될 때 숨고, F9를 누르면 다시 보여요.
+· 게임 중에도 계속 보고 싶으면 아이콘을 오른쪽 클릭해 「게임 중에도 계속 띄우기」를 켜세요.
 · F9를 눌러도 안 보이면 게임 설정에서 「창 모드」를 「테두리 없음」으로 바꿔 주세요.
 · 지금 열기: 시계 옆 분홍 카드 아이콘을 누르세요. 안 보이면 ^ 안에 있어요.
 · 끄기·제거: 같은 아이콘을 오른쪽 클릭하세요.
@@ -482,6 +507,7 @@ try {
 PCの起動時に自動で立ち上がるので、もう一度実行する必要はありません。
 
 · モニターが1台なら、試合が始まると隠れ、F9でもう一度表示できます。
+· 試合中もずっと表示したいときは、アイコンを右クリックして「試合中も表示したままにする」をオンにします。
 · F9を押しても見えないときは、ゲームの設定で「ウィンドウモード」を「外枠無しモード」に変えてください。
 · 今すぐ開く: 時計の横にあるピンクのカードのアイコンをクリックします。見えないときは ^ の中にあります。
 · 終了・削除: 同じアイコンを右クリックします。
