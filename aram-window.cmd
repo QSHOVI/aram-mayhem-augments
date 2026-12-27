@@ -11,7 +11,7 @@ exit /b %errorlevel%
 param([string]$Source,[switch]$SelfTest)
 $ErrorActionPreference='Stop'
 # The site compares this with APP in template.html and offers the new file to older copies.
-$appVersion=3
+$appVersion=4
 $mayhemQueues=@(2400,2401,2403,2405,2410,2450,3240,3270,3280)
 
 function New-State {
@@ -136,7 +136,7 @@ function Log([string]$code) {
 }
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-Add-Type -ReferencedAssemblies System.Windows.Forms,System.Drawing,System -TypeDefinition @"
+Add-Type -ReferencedAssemblies System.Windows.Forms,System.Drawing,System,Accessibility -TypeDefinition @"
 using System;
 using System.Net;
 using System.Net.Security;
@@ -174,14 +174,82 @@ public static class AramNative {
         };
     }
 }
+// The page has a hidden text box named AramWindow. Writing a champion number there changes the page without reopening it.
+// UI Automation is not used: it tries to focus the window first, which waits 2 seconds and could take focus from the game.
+public static class AramPage {
+    [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent,IntPtr after,string type,string title);
+    [DllImport("oleacc.dll")] static extern int AccessibleObjectFromWindow(IntPtr h,uint id,ref Guid iid,[MarshalAs(UnmanagedType.Interface)] out object found);
+    [DllImport("oleacc.dll")] static extern int AccessibleChildren(Accessibility.IAccessible parent,int start,int count,[Out] object[] children,out int got);
+    // Process.MainWindowHandle can return an input-method overlay instead of the page.
+    public static IntPtr Window(int pid) {
+        IntPtr h=IntPtr.Zero;
+        while ((h=FindWindowEx(IntPtr.Zero,h,"Chrome_WidgetWin_1",null))!=IntPtr.Zero) {
+            uint owner; AramNative.GetWindowThreadProcessId(h,out owner);
+            if (owner==pid && AramNative.IsWindowVisible(h)) return h;
+        }
+        return h;
+    }
+    public static bool Set(IntPtr window,string value) {
+        try {
+            Guid iid=typeof(Accessibility.IAccessible).GUID; object found; int got;
+            AccessibleObjectFromWindow(FindWindowEx(window,IntPtr.Zero,"Chrome_RenderWidgetHostHWND",null),0xFFFFFFFC,ref iid,out found);
+            Accessibility.IAccessible page=found as Accessibility.IAccessible;
+            if (page==null) return false;
+            page.get_accName(0); // Edge exposes the page contents only after the name is read
+            object[] children=new object[page.accChildCount];
+            AccessibleChildren(page,0,children.Length,children,out got);
+            for (int i=got-1;i>=0;i--) {
+                Accessibility.IAccessible box=children[i] as Accessibility.IAccessible;
+                if (box!=null && box.get_accName(0)=="AramWindow") { box.set_accValue(0,value); return true; }
+            }
+        } catch {}
+        return false;
+    }
+}
 public sealed class AramHotkeys : NativeWindow, IDisposable {
     public event EventHandler Pressed;
+    public event EventHandler Received;
     public AramHotkeys() { CreateHandle(new CreateParams()); }
     protected override void WndProc(ref Message m) {
         if (m.Msg==0x0312 && m.WParam.ToInt32()==1 && Pressed!=null) Pressed(this,EventArgs.Empty);
+        else if (m.Msg==0x8001 && Received!=null) Received(this,EventArgs.Empty);
         else base.WndProc(ref m);
     }
     public void Dispose() { DestroyHandle(); }
+}
+// The client pushes changes here, so nothing has to ask it repeatedly (frequent requests make it stop answering).
+public static class AramEvents {
+    public static readonly System.Collections.Concurrent.ConcurrentQueue<string> Messages=new System.Collections.Concurrent.ConcurrentQueue<string>();
+    static volatile bool connected; static int busy;
+    public static bool Connected { get { return connected; } }
+    public static string Next() { string m; return Messages.TryDequeue(out m) ? m : null; }
+    static void Add(string m,IntPtr window) { Messages.Enqueue(m); AramNative.PostMessage(window,0x8001,IntPtr.Zero,IntPtr.Zero); }
+    public static void Connect(int port,string auth,IntPtr window) {
+        if (System.Threading.Interlocked.Exchange(ref busy,1)==1) return;
+        ServicePointManager.ServerCertificateValidationCallback=delegate(object o,System.Security.Cryptography.X509Certificates.X509Certificate c,System.Security.Cryptography.X509Certificates.X509Chain h,System.Net.Security.SslPolicyErrors e) {
+            HttpWebRequest q=o as HttpWebRequest; return q!=null && q.RequestUri.Host=="127.0.0.1";
+        };
+        System.Threading.Thread t=new System.Threading.Thread(delegate() {
+            System.Threading.CancellationToken none=System.Threading.CancellationToken.None;
+            try {
+                using (System.Net.WebSockets.ClientWebSocket s=new System.Net.WebSockets.ClientWebSocket()) {
+                    s.Options.SetRequestHeader("Authorization",auth); s.Options.AddSubProtocol("wamp");
+                    if (!s.ConnectAsync(new Uri("wss://127.0.0.1:"+port+"/"),none).Wait(5000)) return;
+                    foreach (string n in new string[]{"lol-gameflow_v1_gameflow-phase","lol-champ-select_v1_current-champion","lol-champ-select_v1_session"})
+                        s.SendAsync(new ArraySegment<byte>(System.Text.Encoding.UTF8.GetBytes("[5,\"OnJsonApiEvent_"+n+"\"]")),System.Net.WebSockets.WebSocketMessageType.Text,true,none).Wait();
+                    connected=true;
+                    byte[] b=new byte[65536]; System.IO.MemoryStream all=new System.IO.MemoryStream();
+                    while (s.State==System.Net.WebSockets.WebSocketState.Open) {
+                        System.Net.WebSockets.WebSocketReceiveResult r=s.ReceiveAsync(new ArraySegment<byte>(b),none).Result;
+                        all.Write(b,0,r.Count);
+                        if (r.EndOfMessage) { if (all.Length>0) Add(System.Text.Encoding.UTF8.GetString(all.ToArray()),window); all.SetLength(0); }
+                    }
+                }
+            } catch {}
+            finally { bool was=connected; connected=false; System.Threading.Interlocked.Exchange(ref busy,0); if (was) Add("closed",window); }
+        });
+        t.IsBackground=true; t.Start();
+    }
 }
 "@
 
@@ -196,7 +264,7 @@ function Get-Lcu([int]$port,[string]$auth,[string]$endpoint) {
         if ($_.Exception.Response) {
             $status=[int]$_.Exception.Response.StatusCode
             $_.Exception.Response.Dispose()
-            if ($status -eq 404 -and $endpoint -eq '/lol-gameflow/v1/session') { return $null }
+            if ($status -eq 404) { return $null }
         }
         throw
     }
@@ -234,6 +302,7 @@ function Read-Lcu {
             try {
                 $lang=Client-Language $dir
                 $session=Get-Lcu $port $auth '/lol-gameflow/v1/session'
+                if (![AramEvents]::Connected) { [AramEvents]::Connect($port,$auth,$keys.Handle) }
                 if ($null -eq $session) { return @{event='End';lang=$lang} }
                 $phase=[string]$session.phase; $queue=$session.gameData.queue; $champ=0
                 if ($phase -eq 'ChampSelect' -and ($queue.gameMode -eq 'KIWI' -or $queue.id -in $mayhemQueues)) {
@@ -249,6 +318,7 @@ function Read-Lcu {
 
 $state=New-State
 $edge=$null; $handle=[IntPtr]::Zero; $lastPosition=''
+$lastPoll=@{event='End'}; $polled=[DateTime]::MinValue; $pushed=$false; $failed=$false
 $registered=$false; $warnedEdge=$false; $warnedF9=$false; $remove=$false; $stopping=$false
 function T($ko,$ja) { if ($state.Lang -eq 'ja') {$ja} else {$ko} }
 function Guide-Window {
@@ -351,7 +421,7 @@ function Open-Guide {
             Start-Sleep -Milliseconds 100
             $edge.Refresh()
             if ($edge.HasExited) { break }
-            $script:handle=$edge.MainWindowHandle
+            $script:handle=[AramPage]::Window($edge.Id)
         } while ($handle -eq [IntPtr]::Zero -and [DateTime]::UtcNow -lt $until)
         if ($handle -eq [IntPtr]::Zero) { Close-Guide; Log 'Guide window unavailable'; return $false }
         if ($state.Playing) {
@@ -363,11 +433,20 @@ function Open-Guide {
         return $true
     } catch { Close-Guide; Log 'Guide open failed'; return $false }
 }
+function Swap-Guide {
+    $until=[DateTime]::UtcNow.AddSeconds(1.5) # the page may still be loading
+    while (Guide-Window) {
+        if ([AramPage]::Set($handle,[string]$state.Champion)) { return $true }
+        if ([DateTime]::UtcNow -gt $until) { break }
+        Start-Sleep -Milliseconds 50
+    }
+    Close-Guide; Open-Guide
+}
 function Apply-Actions($actions) {
     foreach ($action in $actions) {
         switch ($action) {
             'OPEN' { if (!(Open-Guide)) { $state.Open=$false; $state.Hidden=$false; $state.Closed=$true } }
-            'SWAP' { Close-Guide; if (!(Open-Guide)) { $state.Open=$false; $state.Hidden=$false; $state.Closed=$true } }
+            'SWAP' { if (!(Swap-Guide)) { $state.Open=$false; $state.Hidden=$false; $state.Closed=$true } }
             'CLOSE' { Close-Guide }
             'HIDE' { Save-Position; if (Guide-Window) { [void][AramNative]::ShowWindow($handle,0) } }
             'SHOW' { Show-Guide }
@@ -407,6 +486,40 @@ function Update-Menu {
 function Check-Window {
     if ($state.Open -and !(Guide-Window)) { Close-Guide; Apply-Actions (Decide $state Closed) }
     else { Save-Position }
+}
+function Poll-Now {
+    $event=Read-Lcu
+    $script:polled=[DateTime]::UtcNow
+    if ($event.lang) { $state.Lang=$event.lang }
+    $script:failed=$event.event -eq 'Failure'
+    if (!$failed) { $script:lastPoll=$event }
+    Send-Event $event
+}
+function Send-Event($event) {
+    $all=$event.Clone(); $all.s=$state; $all.screens=[Windows.Forms.Screen]::AllScreens.Count
+    Apply-Actions (Decide @all)
+}
+function Read-Events {
+    $wake=$false; $champ=0
+    while ($text=[AramEvents]::Next()) {
+        if ($text -eq 'closed') { $wake=$true; continue }
+        try { $item=(ConvertFrom-Json $text)[2] } catch { continue }
+        if ($item.uri -eq '/lol-gameflow/v1/gameflow-phase') { $wake=$true; $champ=0 }
+        elseif ($item.uri -eq '/lol-champ-select/v1/current-champion') { $champ=[int]$item.data }
+        elseif ($item.uri -eq '/lol-champ-select/v1/session' -and $item.data) {
+            $me=@($item.data.myTeam | Where-Object { $_.cellId -eq $item.data.localPlayerCellId })
+            if ($me.Count) { $champ=[int]$me[0].championId }
+        }
+    }
+    if ($champ -gt 0) { $script:pushed=$true }
+    if ($wake -or ($champ -gt 0 -and $lastPoll.phase -ne 'ChampSelect' -and ([DateTime]::UtcNow-$polled).TotalSeconds -gt 1)) { Poll-Now }
+    if ($champ -gt 0 -and $lastPoll.phase -eq 'ChampSelect' -and $champ -ne $lastPoll.champ) { $lastPoll.champ=$champ; Send-Event $lastPoll }
+}
+function Poll-Due {
+    # Without pushed events, ask every tick as before.
+    if (![AramEvents]::Connected) { return $true }
+    $wait=if ($failed -or ($lastPoll.phase -eq 'ChampSelect' -and !$pushed)) {2} else {10}
+    ([DateTime]::UtcNow-$polled).TotalSeconds -ge $wait
 }
 function Stop-Run {
     $script:stopping=$true
@@ -459,10 +572,8 @@ try {
         try {
             if ($stopSignal.WaitOne(0)) { Stop-Run; return }
             Check-Window
-            $event=Read-Lcu
-            if ($event.lang) { $state.Lang=$event.lang }
-            $event.s=$state; $event.screens=[Windows.Forms.Screen]::AllScreens.Count
-            Apply-Actions (Decide @event)
+            Read-Events
+            if (Poll-Due) { Poll-Now }
             Update-Menu
         } catch { Log 'Poll failed' }
         finally {
@@ -473,6 +584,11 @@ try {
     $keys.add_Pressed({
         $timer.Stop()
         try { Check-Window; Apply-Actions (Decide $state F9) } catch { Log 'F9 failed' } finally { if (!$stopping) {$timer.Start()} }
+    })
+    $keys.add_Received({
+        if (!$timer.Enabled) { return } # another step is running; the next tick reads the queue
+        $timer.Stop()
+        try { Check-Window; Read-Events } catch { Log 'Event failed' } finally { if (!$stopping) {$timer.Start()} }
     })
     $openItem.Add_Click({
         $timer.Stop()
