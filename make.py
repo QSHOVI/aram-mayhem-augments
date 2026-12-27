@@ -38,6 +38,9 @@ for i, h in how.items():
         raise ValueError(f'skills.json {i}: 실전 요령은 한국어·일본어 같은 개수로 2개 이상')
     if re.search('[가-힣]', ''.join([h['ja'], h['xja'], *h['tja']])) or re.search('[ぁ-んァ-ヶ]', ''.join([h['ko'], h['xko'], *h['tko']])):
         raise ValueError(f'skills.json {i}: 한국어와 일본어가 섞임')
+    f = [h.get('fko'), h.get('fja')]
+    if any(f) and not all(x and x.strip() for x in f) or re.search('[가-힣]', f[1] or '') or re.search('[ぁ-んァ-ヶ]', f[0] or ''):
+        raise ValueError(f'skills.json {i}: 점멸 연계는 한국어·일본어 둘 다 있거나 둘 다 없어야 함')
     champs[i]['h'] = h
 raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 out = root / '증바람.html'

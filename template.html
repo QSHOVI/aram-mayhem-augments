@@ -93,6 +93,8 @@ small,.muted,.sample,.substats {color:var(--muted);font-size:13px;line-height:1.
 .skill {display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 .skill h4 {margin:0}
 .skill p {white-space:pre-line;font-size:15px}
+.skills>.skill {border:0;margin:0;padding:0}
+.skills>.skill p {font-size:17px}
 .choice-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
 .choice-tabs button {text-wrap:balance;font-weight:700;min-height:49px;border-bottom-width:3px}
 .choice-tabs button:nth-child(1) {border-bottom-color:var(--silver)}
@@ -510,6 +512,7 @@ function skillPanel(c){
   const pic=i=>icon({n:keys[i],src:base+(i?'spell/':'passive/')+encodeURIComponent(c.sp[i][2])});
   const step=k=>k==='A'?el('li','hit',t('기본 공격','通常攻撃')):add(el('li'),pic(keys.indexOf(k)),el('b','',k));
   return add(el('section','panel skills'),el('h3','',t('스킬 쓰는 법','スキルの使い方')),add(el('ol','combo'),...h.c.split(' ').map(step)),el('p','',t(h.ko,h.ja)),
+    h.fko?add(el('div','skill'),icon({n:'F',src:base+'spell/SummonerFlash.png'}),add(el('div'),el('h4','',t('점멸 연계','フラッシュ連携')),el('p','',t(h.fko,h.fja)))):null,
     fold(t('실전 요령·스킬 설명 보기','実戦のコツ・スキル説明を見る'),body=>{
       add(body,el('h4','',t('실전 요령','実戦のコツ')),add(el('ul'),...t(h.tko,h.tja).map(x=>el('li','',x))));
       add(body,el('h4','',t('조심할 점','気をつけること')),el('p','',t(h.xko,h.xja)));
