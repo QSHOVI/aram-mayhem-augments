@@ -538,7 +538,7 @@ function route(){
 }
 $('patch').append(el('strong','',t('패치 ','パッチ ')+(D.patch||'—')),document.createTextNode(' · '+(D.date||'—')));
 $('lang').textContent=t('日本語','한국어');$('lang').lang=t('ja','ko');$('lang').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('lang',t('ja','ko'));location.href=u});
-$('tab-start').addEventListener('click',()=>go('start',null));$('tab-aug').addEventListener('click',()=>go('aug',lastAug));$('tab-champ').addEventListener('click',()=>go('champ',lastChamp));
+$('tab-start').addEventListener('click',()=>go('start',null));$('tab-aug').addEventListener('click',()=>go('aug',screen==='aug'?null:lastAug));$('tab-champ').addEventListener('click',()=>go('champ',screen==='champ'?null:lastChamp));
 $('aug-search').addEventListener('input',renderAugList);$('aug-sort').addEventListener('change',renderAugList);$('champ-search').addEventListener('input',renderChampPicker);$('champ-role').addEventListener('change',renderChampPicker);
 for(const [k,v] of Object.entries(roles)){const o=el('option','',v);o.value=k;$('champ-role').append(o)}
 renderGrades();
