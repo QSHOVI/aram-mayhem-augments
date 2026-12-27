@@ -11,7 +11,7 @@ exit /b %errorlevel%
 param([string]$Source,[switch]$SelfTest)
 $ErrorActionPreference='Stop'
 # The site compares this with APP in template.html and offers the new file to older copies.
-$appVersion=5
+$appVersion=6
 $mayhemQueues=@(2400,2401,2403,2405,2410,2450,3240,3270,3280)
 
 function New-State {
@@ -23,7 +23,7 @@ function Decide($s,$event,$phase='',$mode='',$queue=0,$champ=0,$screens=1,$lang=
     $actions=New-Object 'System.Collections.Generic.List[string]'
     switch ($event) {
         'Closed' { $s.Open=$false; $s.Hidden=$false; $s.Closed=$true; return }
-        'F9' {
+        'F8' {
             if (!$s.Hotkey) { return }
             if (!$s.Open) { $s.Open=$true; $s.Closed=$false; $s.Hidden=$false; $actions.Add('OPEN') }
             elseif ($s.Hidden) { $s.Hidden=$false; $actions.Add('SHOW') }
@@ -43,7 +43,7 @@ function Decide($s,$event,$phase='',$mode='',$queue=0,$champ=0,$screens=1,$lang=
         }
     }
     if ($event -eq 'End') {
-        if ($s.Hotkey) { $actions.Add('F9_OFF') }
+        if ($s.Hotkey) { $actions.Add('F8_OFF') }
         if ($s.Active -and $s.Open) { $actions.Add('CLOSE') }
         if ($s.Active) { $s.Open=$false; $s.Hidden=$false }
         $s.Active=$false; $s.Playing=$false; $s.Hotkey=$false; $s.Champion=0
@@ -54,7 +54,7 @@ function Decide($s,$event,$phase='',$mode='',$queue=0,$champ=0,$screens=1,$lang=
     $s.Active=$true
     if ($phase -eq 'ChampSelect') {
         $s.Playing=$false
-        if ($s.Hotkey) { $s.Hotkey=$false; $actions.Add('F9_OFF') }
+        if ($s.Hotkey) { $s.Hotkey=$false; $actions.Add('F8_OFF') }
         if ($champ -gt 0 -and $champ -ne $s.Champion) {
             $s.Champion=$champ; $s.Closed=$false; $s.Hidden=$false
             if ($s.Open) { $actions.Add('SWAP') } else { $actions.Add('OPEN') }
@@ -63,12 +63,12 @@ function Decide($s,$event,$phase='',$mode='',$queue=0,$champ=0,$screens=1,$lang=
     } else {
         $s.Playing=$true
         if ($screens -eq 1) {
-            if (!$s.Hotkey) { $s.Hotkey=$true; $actions.Add('F9_ON') }
+            if (!$s.Hotkey) { $s.Hotkey=$true; $actions.Add('F8_ON') }
             if (!$s.HidOnce) {
                 $s.HidOnce=$true
                 if ($s.Open -and !$s.Hidden) { if ($s.Keep) { $actions.Add('SHOW') } else { $s.Hidden=$true; $actions.Add('HIDE') } }
             }
-        } elseif ($s.Hotkey) { $s.Hotkey=$false; $actions.Add('F9_OFF') }
+        } elseif ($s.Hotkey) { $s.Hotkey=$false; $actions.Add('F8_OFF') }
     }
     $actions.ToArray()
 }
@@ -88,11 +88,11 @@ if ($SelfTest) {
         Check '1e next A' 'OPEN' (Decide $s Poll ChampSelect KIWI 2400 555)
         $s=New-State
         Check '2a select' 'OPEN' (Decide $s Poll ChampSelect KIWI 2400 555)
-        Check '2b game start' 'F9_ON,HIDE' (Decide $s Poll GameStart KIWI 2400 0 1)
-        Check '2c F9' 'SHOW' (Decide $s F9)
+        Check '2b game start' 'F8_ON,HIDE' (Decide $s Poll GameStart KIWI 2400 0 1)
+        Check '2c F8' 'SHOW' (Decide $s F8)
         Check '2d reconnect' '' (Decide $s Poll Reconnect KIWI 2400 0 1)
         if ($s.Hidden -or !$s.Hotkey) { throw 'FAIL reconnect state' }
-        Check '2e 404' 'F9_OFF,CLOSE' (Decide $s End)
+        Check '2e 404' 'F8_OFF,CLOSE' (Decide $s End)
         $s=New-State
         Check '3a select' 'OPEN' (Decide $s Poll ChampSelect KIWI 2400 555 2)
         Check '3b two monitors' '' (Decide $s Poll InProgress KIWI 2400 0 2)
@@ -108,9 +108,9 @@ if ($SelfTest) {
         Check '6b back after failures' '' (Decide $s Poll ChampSelect KIWI 2400 555)
         $s=New-State; $s.Keep=$true
         Check '7a select' 'OPEN' (Decide $s Poll ChampSelect KIWI 2400 555)
-        Check '7b keep in game' 'F9_ON,SHOW' (Decide $s Poll GameStart KIWI 2400 0 1)
+        Check '7b keep in game' 'F8_ON,SHOW' (Decide $s Poll GameStart KIWI 2400 0 1)
         Check '7c still in game' '' (Decide $s Poll InProgress KIWI 2400 0 1)
-        Check '7d F9' 'HIDE' (Decide $s F9)
+        Check '7d F8' 'HIDE' (Decide $s F8)
         Write-Output 'SelfTest: 7/7 PASS'
         exit 0
     } catch { Write-Output $_.Exception.Message; exit 1 }
@@ -210,10 +210,10 @@ public sealed class AramHotkeys : NativeWindow, IDisposable {
     public event EventHandler Received;
     readonly Timer watch=new Timer(); bool down;
     public AramHotkeys() { CreateHandle(new CreateParams()); watch.Interval=30; watch.Tick+=delegate { Look(); }; }
-    // RegisterHotKey does not fire while the game is in front, so only F9 is read, and only during a match.
-    public void Watch(bool on) { if (on) { GetAsyncKeyState(0x78); down=true; } watch.Enabled=on; }
+    // F9 is the screen lock key of the game. RegisterHotKey does not fire while the game is in front, so only F8 is read, and only during a match.
+    public void Watch(bool on) { if (on) { GetAsyncKeyState(0x77); down=true; } watch.Enabled=on; }
     void Look() {
-        int now=GetAsyncKeyState(0x78); bool was=down; // low bit: tapped since the last look
+        int now=GetAsyncKeyState(0x77); bool was=down; // low bit: tapped since the last look
         down=(now&0x8000)!=0;
         if (was || (now&0x8001)==0) return;
         foreach (int other in new int[]{0x10,0x11,0x12}) if ((GetAsyncKeyState(other)&0x8000)!=0) return; // Shift, Ctrl, Alt
@@ -406,7 +406,7 @@ function Close-Guide {
     }
     $script:edge=$null; $script:handle=[IntPtr]::Zero
 }
-function Open-Guide {
+function Open-Guide($again=$false) {
     try {
         $exe=Find-Edge
         if (!$exe) {
@@ -431,7 +431,11 @@ function Open-Guide {
             if ($edge.HasExited) { break }
             $script:handle=[AramPage]::Window($edge.Id)
         } while ($handle -eq [IntPtr]::Zero -and [DateTime]::UtcNow -lt $until)
-        if ($handle -eq [IntPtr]::Zero) { Close-Guide; Log 'Guide window unavailable'; return $false }
+        if ($handle -eq [IntPtr]::Zero) {
+            Close-Guide; Log 'Guide window unavailable'
+            if ($again) { return $false }
+            Start-Sleep -Milliseconds 500; return (Open-Guide $true) # the previous Edge may still be closing
+        }
         if ($state.Playing) {
             Show-Guide
             if ([AramNative]::GetForegroundWindow() -eq $handle -and $foreground -ne [IntPtr]::Zero) {
@@ -458,8 +462,8 @@ function Apply-Actions($actions) {
             'CLOSE' { Close-Guide }
             'HIDE' { Save-Position; if (Guide-Window) { [void][AramNative]::ShowWindow($handle,0) } }
             'SHOW' { Show-Guide }
-            'F9_ON' { $keys.Watch($true) }
-            'F9_OFF' { $keys.Watch($false) }
+            'F8_ON' { $keys.Watch($true) }
+            'F8_OFF' { $keys.Watch($false) }
         }
     }
 }
@@ -582,7 +586,7 @@ try {
     })
     $keys.add_Pressed({
         $timer.Stop()
-        try { Log 'F9'; Check-Window; Apply-Actions (Decide $state F9) } catch { Log 'F9 failed' } finally { if (!$stopping) {$timer.Start()} }
+        try { Log 'F8'; Check-Window; Apply-Actions (Decide $state F8) } catch { Log 'F8 failed' } finally { if (!$stopping) {$timer.Start()} }
     })
     $keys.add_Received({
         if (!$timer.Enabled) { return } # another step is running; the next tick reads the queue
@@ -610,9 +614,9 @@ try {
 이제 증바람에서 챔피언을 고르면 도감이 저절로 떠요.
 컴퓨터를 켤 때도 같이 켜지니 다시 실행하지 않아도 돼요.
 
-· 모니터가 1대면 게임이 시작될 때 숨고, F9를 누르면 다시 보여요.
+· 모니터가 1대면 게임이 시작될 때 숨고, F8을 누르면 다시 보여요.
 · 게임 중에도 계속 보고 싶으면 아이콘을 오른쪽 클릭해 「게임 중에도 계속 띄우기」를 켜세요.
-· F9를 눌러도 안 보이면 게임 설정에서 「창 모드」를 「테두리 없음」으로 바꿔 주세요.
+· F8을 눌러도 안 보이면 게임 설정에서 「창 모드」를 「테두리 없음」으로 바꿔 주세요.
 · 지금 열기: 시계 옆 분홍 카드 아이콘을 누르세요. 안 보이면 ^ 안에 있어요.
 · 끄기·제거: 같은 아이콘을 오른쪽 클릭하세요.
 '@ @'
@@ -621,9 +625,9 @@ try {
 これからはメイヘムでチャンピオンを選ぶと、図鑑が自動で開きます。
 PCの起動時に自動で立ち上がるので、もう一度実行する必要はありません。
 
-· モニターが1台なら、試合が始まると隠れ、F9でもう一度表示できます。
+· モニターが1台なら、試合が始まると隠れ、F8でもう一度表示できます。
 · 試合中もずっと表示したいときは、アイコンを右クリックして「試合中も表示したままにする」をオンにします。
-· F9を押しても見えないときは、ゲームの設定で「ウィンドウモード」を「外枠無しモード」に変えてください。
+· F8を押しても見えないときは、ゲームの設定で「ウィンドウモード」を「外枠無しモード」に変えてください。
 · 今すぐ開く: 時計の横にあるピンクのカードのアイコンをクリックします。見えないときは ^ の中にあります。
 · 終了・削除: 同じアイコンを右クリックします。
 '@)
